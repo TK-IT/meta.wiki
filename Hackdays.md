@@ -33,10 +33,10 @@ Rav:
 
 Drewsen:
 
-* Fjernet Django 1.11-stopper bugs så vi kan opgradere tkweb til Django 1.11: [https://github.com/TK-IT/web/pull/141](tkweb pull #141).
+* Fjernet Django 1.11-stopper bugs så vi kan opgradere tkweb til Django 1.11: [tkweb pull #141](https://github.com/TK-IT/web/pull/141).
 
 Pedalen:
 
-* Implementeret hjælpetekst til flatpages: [https://github.com/TK-IT/web/pull/142](tkweb pull #142).
+* Implementeret hjælpetekst til flatpages: [tkweb pull #142](https://github.com/TK-IT/web/pull/142).
 
 Kundeservice og Rav mødes 21. juli 2017 og kigger mere på mail.
