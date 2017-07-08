@@ -2,7 +2,7 @@ prodekanus.studorg.au.dk er en virtuel server hostet af AU IT som studenterforen
 
 **Historie:** Steffen Videbæk Fredsgaard skrev d. 25. april 2014 til Niels Damgaard (adm.chef på Scitech) for at få bevilget en virtuel server til studenterforeninger på Scitech. Niels sendte mailen videre til Michael Glad i AU IT som oprettede serveren d. 30. april 2014.
 
-Serveren er en erstatning for serveren pulerau.scitechtinget.dk, etableret i juli 2012 ved HostEurope.de, som stadig (pr. juli 2017) driver en del hjemmesider og mail for studenterforeningerne.
+Serveren er en erstatning for serveren pulerau.scitechtinget.dk, etableret 18. juli 2012 ved HostEurope.de af Steffen, som stadig (pr. juli 2017) driver en del hjemmesider og mail for studenterforeningerne.
 
 **AU IT-kontakt:** Hvis prodekanus går ned, kan Michael Glad i AU IT kontaktes for at få den genstartet.
 
