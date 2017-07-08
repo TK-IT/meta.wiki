@@ -40,3 +40,157 @@ Pedalen:
 * Implementeret hjælpetekst til flatpages: [tkweb pull #142](https://github.com/TK-IT/web/pull/142).
 
 Kundeservice og Rav mødes 21. juli 2017 og kigger mere på mail.
+
+# 2016-11-02
+
+Tilmeldt:
+
+* Rav Mathias Rav
+* FURT Martin Sand
+* FUET Oliver Emil Harritslev Christensen
+* Drewsen Asger Drewsen
+* FUVE Thomas Skovlund Hansen
+* TelepresenceFUHI Mathias Dannesbo
+
+# 2016-04-12
+
+Tilmeldt:
+
+* FUHI Mathias Dannesbo
+* FURT Martin Sand
+* Rav Mathias Rav
+* Lauge Lauge Mølgaard Hoyer
+* Kundeservice Steffen Videbæk Fredsgaard (skal først til Tyskland efter drikkevarer til hyttefest)
+
+Dagsorden (ikke nødvendigvis udført):
+1. Hjemmesiden skal live. https://github.com/TK-IT/web/milestones/v1.0
+2. tket pakken skal på github
+3. Licencer
+
+Formodentlig/Forhåbentlig bliver det også dagen, hvor alle hjemmesider og mailservices flyttes fra pulerau til prodekanus (og hvor alle hjemmesider dermed bliver påtvunget HTTPS fra Let's Encrypt).
+
+
+# 2015-11-07
+
+Tilmeldt:
+* FUHI Mathias Dannesbo
+* FURT Martin Sand
+* FUVE Thomas Skovlund Hansen
+* BFORM Mathias Rav
+* INKA Oliver Emil Harritslev Christensen
+* Drewsen Asger Hautop Drewsen
+* OFORM Steffen Videbæk Fredsgaard
+
+Plan (ikke nødvendigvis udført):
+1. SMTP-server: Det håber vi, Steffen klarer.
+2. tket-pakken: Steffen ved nok, hvad der er den nyeste version. Vi laver et GH repo med en README.
+3. Evalueringswiki: Vi vil gerne sætte denne op på prodekanus. Det kommer nok til at kræve noget arbejde rent indholdsmæssigt. Er MediaWiki det rette valg? MediaWiki mener ikke selv at access control er dens stærkeste side. FlaggedRevs er nyttigt.
+4. Hjemmeside: FURT og FUHI er mega meget på sagen
+5. INKA-program: Vi vil helst "bare" lave et nyt Django/JavaScript-drevet system, efter hjemmesiden er flyttet over i Django.
+6. Print guide: Passer godt på wikien, men grundet mangel, laver vi en idag i et andet format.
+
+# 2015-01-24
+
+Tilmeldt:
+* T4OKASS Mads Baggesen
+* FUAX Alexandra Fabricius Porsgaard
+* BCERM Mads Fabricius
+* FUNS Morten Jensen
+* Rav Mathias Rav
+* FUHI Mathias Dannesbo
+* Lauge Lauge Mølgaard Hoyer
+
+# 2014-11-08
+
+Tilbagemeldinger:
+1. FORM Martin Sand Nielsen
+2. PR Alexandra Fabricius Porsgaard
+3. GFORM Mathias Rav
+4. GVC Mathias Dannesbo
+5. GFUET Oliver Emil Harritslev Christensen
+6. BCERM Mads Fabricius Schmidt
+7. BFORM Steffen Videbæk Fredsgaard
+8. BSEKR Jakob Rørsted Mosumgaard
+9. OFORM Jakob Schultz-Nielsen
+10. OFURI Frederik Jerløv-Troelsen
+11. TOKASS Torben Muldvang Andersen - kommer ikke (samme som Johan)
+12. TOVC Morten Rasmussen
+13. T4OCERM Johan S. Abildskov - kommer ikke (First Lego League)
+14. T4OKASS Baggesen - kommer ikke
+15. GEFUIT Philip Tchernavskij
+16. Morten Cramer Nikolaj Pløger - kommer ikke (KLAN)
+17. Anders Nissen - kommer ikke
+18. BSEKR og OFURI kommer ikke.
+19. PR kommer formodentlig ikke.
+
+## Mailsystem
+-- Rav Mathias Rav
+Rav skriver:
+> Python-koden er refactored og mere Python-agtig end før, men jeg har ikke deployet nogen synlige ændringer (forhåbentlig).
+> Jeg rodede med Lamson-kodebasen og konstaterede at det bedste at gøre måske er at skrive en ny applikation der bruger Pythons smtpd- og email-pakker.
+
+## prodekanus
+-- Kundeservice Steffen Videbæk Fredsgaard
+
+Rav skriver: 
+> Steffen arbejdede med at sætte vores nye VPS, prodekanus, op, men den frøs, så nu venter vi på at Michael Glad tøer den op med sine magiske kræfter.
+
+Kundeservice skriver:
+> ~glad har bragt prodekanus online og undersøger, om vi kan få konsoladgang til at gøre det selv i fremtiden. Jeg forventer at finde nogle aftener, hvor jeg kan blive færdig med at sætte serveren op.
+
+## SEKR-TeX
+-- TreFUAN Mads Fabricius
+
+Rav skriver:
+> Mads har skrevet noget ny TeX-kode til at generere barlister og barkort, men det kræver en sekretær (såsom Jakob) til at bringe det til ende.
+
+## Offentlig hjemmeside
+-- FORM Martin Sand
+
+Rav skriver:
+> FORM har sat Fødevarestyrelsens smiley på forsiden af hjemmesiden (i bunden), har genopdaget GBESTs "link til Facebook-event"-funktion på forsiden, der ikke er dokumenteret nogen steder, og har rettet diverse andre ting.
+
+## Ny hjemmeside
+-- FUHI Mathias Dannesbo
+
+FUHI skriver:
+> Jeg er gået i gang med at lave en ny hjemmeside i Django. Dvs. at jeg til denne hackday fik lavet en upload formular til multiple filer på en anden django side. Den samme kode kan direkte genbruges til en ny side til TK.
+
+FURT skriver:
+> Jeg vil gerne være med inde over design/layout ;)
+Men ja, siden kan godt bruge en opdatering.
+
+## tket-pakken
+-- Kundeservice Steffen Videbæk Fredsgaard
+
+Rav skriver:
+> Det nye kugleramme-ikon skal pakkes på en smart måde. Det blev overvejet grundigt hvornår \ikonKASS skulle give kuglerammen og hvornår det skulle give køllerne -- jeg husker ikke det endelige udfald præcist, men jeg mener at \ikonKASS i den nye pakke *altid* vil give kuglerammen.
+
+FURT skriver:
+> Det optimale ville være at kasserer fra og med GF14 får kuglerammen, mens at ældre kasserer får køllerne. Samtidigt bør alle inkassatorer få køllerne. Men det blev måske ikke lavet sådan i den nye pakke?
+
+FUET skriver:
+> Hvis kasserer fra før GF14 får køllerne får man 'mærkelige' dokumenter, hvor det ikke er konsistent om KA$$ har køller eller kugleramme. Vi snakkede om at det ville komme til at se mærkeligt ud. Herudover blev der nævnt at om 5 år når alle er vant til at kølle = INKA ville det se mærkeligt ud når nogle kasserer havde køller. Der var vist også nogle ældre kasserer som gerne ville have kuglerammen frem for køllerne.
+
+Rav skriver:
+> \ikonKASS kan ikke på nogen nem måde afhænge af den omkringliggende tekst. Vi snakkede om at \ikonKASS enten skulle give køller eller kugleramme afhængigt af dokumentets GF-år, men så risikerer vi at det er tvetydigt om ikonet henviser til KASS eller INKA.
+
+Kundeservice skriver:
+> Lige nu giver \ikonKASS køller i dokumenter, hvor gf er tidligere end 2014 og kuglerammen ellers. Sættes koelleKASS=niks, så \ikonKASS kuglerammen uanset gf. Rationalet var, at gamle dokumenter giver samme output som med tket 2.1, uanset at de bruger den nye version af pakken.
+
+> Problemet er, at \ikonKASS ikke kan se om den følger efter \TKprefix, således man skal lave krumspring, fx for gf=2013, hvor man ved \TKprefix{2014}\ikonKASS forventer kuglerammen, men får køllerne. Med den nuværende løsning skal man enten "{\TKsetup{koelleKASS=nejtak}\TKprefix{2014}\ikonKASS}" eller "\TKprefix{2014}\ikonKASSkugler".
+
+> Det er ikke en elegant løsning, langt fra. Jeg vil reelt hellere lave det sådan, at \ikonKASS altid er kuglerammen og \ikonINKA altid er køllerne, og så gøre tket til version 3.0, der ikke er bagudkompatibel, men som giver en warning, hvis gf ved \begin{document} er før 2014.
+
+> Ikke relateret: CERM-agtige organismer mener, at cermC og vcC som standard skal sættes til det komplekse C. Jeg har ikke noget imod ændringen, lige bortset fra, at det komplekse C alene fungerer i upright serif-font ved normal vægt (dvs. ikke ved underskrifter på receptionssange, attributioner i sangbøger eller i overskrifter), men siden det ændrer gamle dokumenter, så ønsker jeg ikke at lave denne ændring før BEST signer off på den.
+
+## Kugleramme som ikon
+-- Kundeservice Steffen Videbæk Fredsgaard og andre
+
+Rav skriver:
+> Efter flere iterationer findes der nu et kugleramme-ikon til LaTeX. Huzzah!
+
+## Sangbog
+
+Rav skriver:
+> Kundeservice har på et tidspunkt fixet sangbogs-LaTeX, så det kan compile med pdfLaTeX, men ingen til hackday vidste hvor denne udgave af koden findes. TreFUAN har skrevet til tutorgruppens sangbogsgruppe (Louis) og venter på svar.
