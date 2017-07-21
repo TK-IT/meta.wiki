@@ -1,6 +1,6 @@
 På `prodekanus` kører Postfix som klister mellem AU IT's indgående Exchange-servere og [[vores egne SMTP-servere|SMTP-servere-på-prodekanus]], og videre fra vores egne og ud til AU IT's udgående Exchange-servere. Postfix kører i et docker-image.
 
-Denne side dokumenterer opsætningen af Postfix og de tilhørende filter-services. Hvis ikke du kender til docker og `docker-compose`, kan det være en fordel at 
+Denne side dokumenterer opsætningen af Postfix og de tilhørende filter-services. Hvis ikke du kender til docker og `docker-compose`, kan det være en fordel at lære en smule herom, men ellers er det til sidst en kort intro til relevante docker-kommandoer for dette setup.
 
 # Postfix og venner
 
