@@ -21,8 +21,6 @@ Rav TODO:
 * Sætte tutorgruppens hjemmeside og mailsystem op på prodekanus og bede AU IT om at flytte MX record for matfystutor.dk til prodekanus.
 * Rav og Ulrik skal sætte DSAUs maillister op i orgmail og få AU IT til at tage imod DSAU mails og viderestille til prodekanus.
 * Kontakt @lkymia og Nanorama vedr. opsætning af orgmail.
-* Implementér validering af alias-lister i orgmailadmin.
-* Test rekursiv resolution af aliaser i orgmail.
 
 # 2017-07-05
 
