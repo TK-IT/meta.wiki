@@ -99,7 +99,7 @@ Alle mails, der leveres til Postfix (portene 25 (SMTP) og 587 (SMTPS)), filtrere
 * sende mailen til én af vores SMTP-servere, hvis domænet er kendt i `~docker/compose/config/smpt_transport`,
 * sprøjte mailen videre ud på nettet via `smtp01.uni.au.dk` grundet ukendt domæne.
 
-Postfix er ikke et åbent relay, og kun hvis mailen oprindeligt er sendt til et domæne, som vi håndterer, kan mailen nå videresendelse via `smtp01.uni.au.dk`. Eneste undtagelse er, hvis man vi SSH laver en tunnel, så man kan bruge prodekanus som SMTP server og kun da, hvis man godkendes med brugernavn og kodeord fra `~docker/compose/config/postfix-accounts.cf`.
+Postfix er ikke et åbent relay, og kun hvis mailen oprindeligt er sendt til et domæne, som vi håndterer, kan mailen nå videresendelse via `smtp01.uni.au.dk`. Eneste undtagelse er, hvis man via SSH laver en tunnel, i hvilket tilfælde man kan bruge prodekanus som udgående SMTP server. (Men det bør man lade være med, jf. vores aftale med AU IT!)
 
 ## Ændring af konfigurationen
 
@@ -107,9 +107,9 @@ Hvis man ændrer i overstående filer er det strengt nødvendigt at genstarte _h
 
 **UNDTAGELSE**: Ved ændringer af `~docker/compose/config/smtp_transport` er det ikke nødvendigt at genstarte containeren, men det _er nødvendigt_ at køre `postmap` på filen. Det kan gøres uden for containeren (når den kører) med:
 
-    docker-compose -f ~docker/compose/docker-compose.yml exec postmap /tmp/docker-mailserver/smtp_transport
+    docker-compose -f ~docker/compose/docker-compose.yml exec mail postmap /tmp/docker-mailserver/smtp_transport
 
-**NOTE**: Jf. `man docker-compose` bør man ved ændringer af `docker-compose.yml` ikke bare genstarten men genbygge containeren. Det er dog ikke ~kundeservice' oplevelse…
+**NOTE**: Jf. `man docker-compose` bør man ved ændringer af `docker-compose.yml` ikke bare genstarten men genbygge containeren. Det er dog ikke `~kundeservice`s oplevelse…
 
 # Start, stop og lignende
 
@@ -125,13 +125,13 @@ Tip-top tip: `alias docker-compose=docker-compose -f ~docker/compose/docker-comp
 
 **Genstart af containeren**: ~~`docker-compose restart mail`~~ Af uransaglige årsager vil dette bevirke, at der ikke skrives til mailloggen, så `docker-compose stop mail; sleep 5; docker-compose start mail`.
 
-**Se containerens log**: `docker-compose logs mail` der viser både dockers log og maillog. Hvis man bruger `docker-compose logs -f mail` vil man følge loggen live. Hvis man alene vil eller `grep`e mailloggen, bør man nok bruge `docker-compose exec mail <cmd>`.
+**Se containerens log**: `docker-compose logs mail` der viser både dockers log og maillog. Hvis man bruger `docker-compose logs -f mail` vil man følge loggen live. Hvis man alene vil `grep`e mailloggen, bør man nok bruge `docker-compose exec mail grep <pattern> /var/log/mail/mail.log`.
 
 **Myrd containeren**: `docker-compose kill mail`.
 
 **Kører containeren?**: `docker-compose ps`.
 
-**Start shell i containeren**: `docker compose exec mail bash` og du kører som root(!)
+**Start shell i containeren**: `docker-compose exec mail bash` og du kører som root(!)
 
 **Opdater image**: `docker pull tvial/docker-mailserver:latest` og genbyg så containeren.
 
