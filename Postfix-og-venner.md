@@ -105,11 +105,11 @@ Postfix er ikke et åbent relay, og kun hvis mailen oprindeligt er sendt til et 
 
 Hvis man ændrer i overstående filer er det strengt nødvendigt at genstarte _hele containeren!_ Man kunne tænke, at bruge `postfix reload` inde i containeren, men det er ikke tilfældet, idet filerne kun læses af opstartsscriptet `start-mailserver.sh`
 
-**UNDTAGELSE**: Ved ændringer af `~docker/compose/config/smtp_transport` er det ikke nødvendigt at genstarte containeren, men det _er nødvendigt_ at køre `postmap` på filen. Det kan gøres uden for containeren (når den kører) med:
+**UNDTAGELSE 1**: Ved ændringer af `~docker/compose/config/smtp_transport` er det ikke nødvendigt at genstarte containeren, men det _er nødvendigt_ at køre `postmap` på filen. Det kan gøres uden for containeren (når den kører) med:
 
     docker-compose -f ~docker/compose/docker-compose.yml exec mail postmap /tmp/docker-mailserver/smtp_transport
 
-**NOTE**: Jf. `man docker-compose` bør man ved ændringer af `docker-compose.yml` ikke bare genstarten men genbygge containeren. Det er dog ikke `~kundeservice`s oplevelse…
+**UNDTAGELSE 2**: Jf. `man docker-compose` bør man ved ændringer af `docker-compose.yml` ikke bare genstarten men genbygge containeren.
 
 # Start, stop og lignende
 
