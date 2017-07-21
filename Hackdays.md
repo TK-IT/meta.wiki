@@ -12,6 +12,8 @@ Til stede:
 
 **postfix**: Kundeservice har sat Docker op på prodekanus. Nu kører prodekanus en Docker med postfix og andet godt der modtager emails på SMTP-porten (25) og relayer til port 9000 (TK), 9001 (tutor) og 9002 (orgmail). Pt. modtages og videresendes mails til kdruk.dk gennem orgmail -- andre domæner Kommer Snart™.
 
+**Facebook-gruppe**: Vi har oprettet en facebook-gruppe, der overtager den del af Rizzoma, der ikke kan dækkes af GitHub, fx planlægning af hackdays og julefrokost.
+
 Rav TODO:
 
 * Implementere en switch i mailhole til at viderestille alle mails for et domæne automatisk.
