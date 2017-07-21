@@ -16,7 +16,7 @@ Postfix er en suite af daemons, der står for håndtering af indgående og udgå
 * `tlsmgr` (håndtering af TLS secrets)
 * `anvil` (rate limiting og statistik)
 
-Håndtering af alle disse daemons styres daemonen `master`, hvis konfiguration findes i `/etc/postfix/master.cf`, men som kan overrides.
+Håndtering af alle disse daemons styres af daemonen `master`, hvis konfiguration findes i `/etc/postfix/master.cf`, men som kan overrides.
 
 Postfix er elegant sat sammen og kan løse rigtigt mange udfordringer ift. at bringe mails fra afsender til modtagere, herunder kan man håndtere aliasser og videresende hele domæner, men så stopper festen også. Postfix er ikke designet til filtrering af mails, og hertil benytter man i stedet `amavis` og lignende.
 
@@ -32,7 +32,7 @@ Dovecot udbyder ikke POP3-service, da dette specifikt er slået fra.
 
 Daemonen `amavis` er lavet som klister mellem Postfix og diverse filtre. Postfix ved intet om filtre, men kan levere mails til `amavis`, som så står for at køre mailen gennem et antal filtre (konkret her gennem SpamAssassin og ClamAV). Efter filtrering dirigerer `amavis` Postfix til enten at bounce mailen eller levere den videre som intet var hændt.
 
-Vi konfigurerer ikke selv `anavis`, men forlader os på de rimelige defaults, der er en del af docker-imaget. Ønsker vi at ændre i denne konfiguration, skal vi have fat i dokumentationen for docker-imaget, men det er næppe nødvendigt, med mindre vi ønsker at tilføje yderligere filtre.
+Vi konfigurerer ikke selv `amavis`, men forlader os på de rimelige defaults, der er en del af docker-imaget. Ønsker vi at ændre i denne konfiguration, skal vi have fat i dokumentationen for docker-imaget, men det er næppe nødvendigt, med mindre vi ønsker at tilføje yderligere filtre.
 
 ### SpamAssassin
 
@@ -44,7 +44,7 @@ Får man falske positiver (eller vil man af andre årsager slå SpamAssassin fra
 
 Igen tager AU IT sig af det, men som en del af imaget har vi også scanning for vira med ClamAV (der også dagligt henter opdateringer til virusdefinitioner). Igen kan dette slås fra ved brug af `docker-compose.yml`.
 
-TODO: Hvis vi mener virusskanning seriøst, bør der i imaget installeres flere programmer til håndting af pakkede filer; se opstartsloggen for Postfix i `/var/log/mail.log`.
+TODO: Hvis vi mener virusskanning seriøst, bør der i imaget installeres flere programmer til håndtering af pakkede filer; se opstartsloggen for Postfix i `/var/log/mail.log`.
 
 ### Postgrey
 
@@ -62,17 +62,17 @@ Håndtering af DMARC (SPF og DKIM tilsammen). Se ovenstående.
 
 # Konfiguration af `docker-mailserver`
 
-Der er overordnet til måder at konfigurere på
+Der er overordnet to måder at konfigurere på
 1. Opstartsparametre og environment i `docker-compose.yml`
 1. Specifik override via magiske filer/mapper
 
 ## `docker-compose.yml`
 
-I `~docker/compose` ligger `docker-compose.yml`, der er central ved opstart af Postfix, da den fastsætter det environment, som gives til containeren. Der er en rimeligt dokumentation af image-specifikke options i [https://store.docker.com/community/images/tvial/docker-mailserver](beskrivelsen af imaget) og ellers ved at læse koden til scriptet [https://github.com/tomav/docker-mailserver/blob/master/target/start-mailserver.sh](start-mailserver.sh) der starter daemons i containeren.
+I `/home/docker/compose` ligger `docker-compose.yml`, der er central ved opstart af Postfix, da den fastsætter det environment, som gives til containeren. Der er en rimelig dokumentation af image-specifikke options i [beskrivelsen af imaget](https://store.docker.com/community/images/tvial/docker-mailserver) og ellers ved at læse koden til scriptet [start-mailserver.sh](https://github.com/tomav/docker-mailserver/blob/master/target/start-mailserver.sh) der starter daemons i containeren.
 
 ## Magiske filer/mapper
 
-Meget er muligt, men interessant for os er indholdet af mappen `config` i `~docker/compose`:
+Meget er muligt, men interessant for os er indholdet af mappen `config` i `~docker/compose` (dvs. `/home/docker/compose`):
 
 * Filen `~docker/compose/config/postfix-main.cf`, der overrider Postfix-konfigurationen i imaget. Hvis man vil ændre ved Postfix, skal det altså ske i denne fil og ikke fx ved brug af `postconf` i containeren!
 
@@ -84,4 +84,4 @@ Meget er muligt, men interessant for os er indholdet af mappen `config` i `~dock
 
 * Mappen `~docker/compose/config/opendkim`, der indeholder nøgler (både privat og public) for DKIM.
 
-* Mappen ~~docker/compose/letsencrypt`, der indeholder certifikat og nøgler til TLS-kommunikation.
+* Mappen `~docker/compose/letsencrypt`, der indeholder certifikat og nøgler til TLS-kommunikation.
