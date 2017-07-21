@@ -12,13 +12,15 @@ Til stede:
 
 **postfix**: Kundeservice har sat Docker op på prodekanus. Nu kører prodekanus en Docker med postfix og andet godt der modtager emails på SMTP-porten (25) og relayer til port 9000 (TK), 9001 (tutor) og 9002 (orgmail). Pt. modtages og videresendes mails til kdruk.dk gennem orgmail -- andre domæner Kommer Snart™.
 
-TODO:
+Rav TODO:
 
-* Rav skal implementere en switch i mailhole til at viderestille alle mails for et domæne automatisk.
-* Rav skal sætte TKs mailsystem op på prodekanus:9000 og bede AU IT om at flytte MX record for TK til prodekanus.
-* Rav skal sætte tutorgruppens hjemmeside og mailsystem op på prodekanus og bede AU IT om at flytte MX record for matfystutor.dk til prodekanus.
+* Implementere en switch i mailhole til at viderestille alle mails for et domæne automatisk.
+* Sætte TKs mailsystem op på prodekanus:9000 og bede AU IT om at flytte MX record for TK til prodekanus.
+* Sætte tutorgruppens hjemmeside og mailsystem op på prodekanus og bede AU IT om at flytte MX record for matfystutor.dk til prodekanus.
 * Rav og Ulrik skal sætte DSAUs maillister op i orgmail og få AU IT til at tage imod DSAU mails og viderestille til prodekanus.
-* Rav skal kontakte @lkymia og Nanorama vedr. opsætning af orgmail.
+* Kontakt @lkymia og Nanorama vedr. opsætning af orgmail.
+* Implementér validering af alias-lister i orgmailadmin.
+* Test rekursiv resolution af aliaser i orgmail.
 
 # 2017-07-05
 
