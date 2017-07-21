@@ -1,6 +1,6 @@
 På `prodekanus` kører Postfix som klister mellem AU IT's indgående Exchange-servere og [[vores egne SMTP-servere|SMTP-servere-på-prodekanus]], og videre fra vores egne og ud til AU IT's udgående Exchange-servere. Postfix kører i et docker-image.
 
-Denne side dokumenterer opsætningen af Postfix og de tilhørende filter-services.
+Denne side dokumenterer opsætningen af Postfix og de tilhørende filter-services. Hvis ikke du kender til docker og `docker-compose`, kan det være en fordel at 
 
 # Postfix og venner
 
@@ -66,6 +66,8 @@ Der er overordnet to måder at konfigurere på
 1. Opstartsparametre og environment i `docker-compose.yml`
 1. Specifik override via magiske filer/mapper
 
+Ja, hertil er det også muligt at ændre i filer i en kørende container, og ja, ændringerne overlever containerens start/stop, men vil _ikke_ overleve opdateringer af image! Det frarådes på det kraftigste at ændre filer i den kørende container!
+
 ## `docker-compose.yml`
 
 I `/home/docker/compose` ligger `docker-compose.yml`, der er central ved opstart af Postfix, da den fastsætter det environment, som gives til containeren. Der er en rimelig dokumentation af image-specifikke options i [beskrivelsen af imaget](https://store.docker.com/community/images/tvial/docker-mailserver) og ellers ved at læse koden til scriptet [start-mailserver.sh](https://github.com/tomav/docker-mailserver/blob/master/target/start-mailserver.sh) der starter daemons i containeren.
@@ -76,7 +78,7 @@ Meget er muligt, men interessant for os er indholdet af mappen `config` i `~dock
 
 * Filen `~docker/compose/config/postfix-main.cf`, der overrider Postfix-konfigurationen i imaget. Hvis man vil ændre ved Postfix, skal det altså ske i denne fil og ikke fx ved brug af `postconf` i containeren!
 
-* Filen `~docker/compose/config/smtp_transport`, der fastsætter, hvordan domæner routes til specifikke SMTP-servere, for eksempel og i særdeleshed videredelegering af vores domæner til vores SMTP-servere.
+* Filen `~docker/compose/config/smtp_transport`, der fastsætter, hvordan domæner routes til specifikke SMTP-servere, for eksempel og i særdeleshed videredelegering af vores domæner til vores SMTP-servere. Der gælder særlige forhold for denne fil; se nedenfor om konfigurationen.
 
 * Filen `~docker/compose/config/postfix-accounts.cf`, der fastsætter brugere, der har lokal delivery, dvs. hvis mails ender på `prodekanus` og som kan tilgås med IMAP. Disse brugere kan også logge ind på Postfix og bruge den som relay, lige bortset fra, at portene 25 og 587 er blokeret af AU IT for udefrakommende trafik – og sådan skal det forblive jf. en aftale med dem om, at de håndterer al mail, der går ind i og ud af AU's net.
 
@@ -85,3 +87,52 @@ Meget er muligt, men interessant for os er indholdet af mappen `config` i `~dock
 * Mappen `~docker/compose/config/opendkim`, der indeholder nøgler (både privat og public) for DKIM.
 
 * Mappen `~docker/compose/letsencrypt`, der indeholder certifikat og nøgler til TLS-kommunikation.
+
+## Beskrivelse af den nuværende konfiguration
+
+Mails, der sendes til et domæne, som vi skal håndtere mail for, rammer først AU IT's indgående Exchange-servere, hvilket naturligvis kræver, at MX-records er sat op for domænet; det har `~rav` styr på. Af Exchange filtreres mails i et ukendt omfang, og herefter ledes de videre til `prodekanus`.
+
+Alle mails, der leveres til Postfix (portene 25 (SMTP) og 587 (SMTPS)), filtreres jf. konfigurationen af blandt andet SpamAssassin og ClamAV. Herefter vil Postfix (overordnet set!):
+
+* ekspandere aliasser fra `~docker/compose/config/postfix-virtual.cf` og genstarte leverancen,
+* levere mails lokalt til folk i `~docker/compose/config/postfix-accounts.cf`,
+* sende mailen til én af vores SMTP-servere, hvis domænet er kendt i `~docker/compose/config/smpt_transport`,
+* sprøjte mailen videre ud på nettet via `smtp01.uni.au.dk` grundet ukendt domæne.
+
+Postfix er ikke et åbent relay, og kun hvis mailen oprindeligt er sendt til et domæne, som vi håndterer, kan mailen nå videresendelse via `smtp01.uni.au.dk`. Eneste undtagelse er, hvis man vi SSH laver en tunnel, så man kan bruge prodekanus som SMTP server og kun da, hvis man godkendes med brugernavn og kodeord fra `~docker/compose/config/postfix-accounts.cf`.
+
+## Ændring af konfigurationen
+
+Hvis man ændrer i overstående filer er det strengt nødvendigt at genstarte _hele containeren!_ Man kunne tænke, at bruge `postfix reload` inde i containeren, men det er ikke tilfældet, idet filerne kun læses af opstartsscriptet `start-mailserver.sh`
+
+**UNDTAGELSE**: Ved ændringer af `~docker/compose/config/smtp_transport` er det ikke nødvendigt at genstarte containeren, men det _er nødvendigt_ at køre `postmap` på filen. Det kan gøres uden for containeren (når den kører) med:
+
+    docker-compose -f ~docker/compose/docker-compose.yml exec postmap /tmp/docker-mailserver/smtp_transport
+
+**NOTE**: Jf. `man docker-compose` bør man ved ændringer af `docker-compose.yml` ikke bare genstarten men genbygge containeren. Det er dog ikke ~kundeservice' oplevelse…
+
+# Start, stop og lignende
+
+Containeren er sat op til at starte ved boot (idet docker kender til docker-compose, og docker kører ved boot). Derudover er containeren sat op til at genstarte, hvis den skulle gå ned.
+
+Al administration af container/image sker med `docker-compose`, der skal kunne se filen `~docker/compose/docker-compose.yml`, så enten skal dit workdir være `~docker/compose` eller også skal `docker-compose` erstattes med `docker-compose -f ~docker/compose/docker-compose.yml`. Videre er det nødvendigt at være medlem af gruppen `docker` (eller bruge `sudo`).
+
+Tip-top tip: `alias docker-compose=docker-compose -f ~docker/compose/docker-compose.yml`.
+
+**Start af containeren**: `docker-compose start mail`.
+
+**Stop af containeren**: `docker-compose stop mail`.
+
+**Genstart af containeren**: ~~`docker-compose restart mail`~~ Af uransaglige årsager vil dette bevirke, at der ikke skrives til mailloggen, så `docker-compose stop mail; sleep 5; docker-compose start mail`.
+
+**Se containerens log**: `docker-compose logs mail` der viser både dockers log og maillog. Hvis man bruger `docker-compose logs -f mail` vil man følge loggen live. Hvis man alene vil eller `grep`e mailloggen, bør man nok bruge `docker-compose exec mail <cmd>`.
+
+**Myrd containeren**: `docker-compose kill mail`.
+
+**Kører containeren?**: `docker-compose ps`.
+
+**Start shell i containeren**: `docker compose exec mail bash` og du kører som root(!)
+
+**Opdater image**: `docker pull tvial/docker-mailserver:latest` og genbyg så containeren.
+
+**Genbyg container**: `docker-compose up -d mail`, hvor `-d` gør, at man detacher.
