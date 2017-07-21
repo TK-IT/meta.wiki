@@ -1,3 +1,25 @@
+# 2017-07-21
+
+Til stede:
+
+* Kundeservice Steffen Videbæk Fredsgaard
+* Rav Mathias Rav
+* Ulrik Boll Djurtoft
+
+**mailhole**: Rav har implementeret reminders på mail.tket.dk, så man får en email når der ligger mails og venter på at blive videresendt.
+
+**orgmail**: Rav har implementeret en Django-app og en emailtunnel-app til at videresende mails for domæner der konfigureres i et postfixadmin-lignende system.
+
+**postfix**: Kundeservice har sat Docker op på prodekanus. Nu kører prodekanus en Docker med postfix og andet godt der modtager emails på SMTP-porten (25) og relayer til port 9000 (TK), 9001 (tutor) og 9002 (orgmail). Pt. modtages og videresendes mails til kdruk.dk gennem orgmail -- andre domæner Kommer Snart™.
+
+TODO:
+
+* Rav skal implementere en switch i mailhole til at viderestille alle mails for et domæne automatisk.
+* Rav skal sætte TKs mailsystem op på prodekanus:9000 og bede AU IT om at flytte MX record for TK til prodekanus.
+* Rav skal sætte tutorgruppens hjemmeside og mailsystem op på prodekanus og bede AU IT om at flytte MX record for matfystutor.dk til prodekanus.
+* Rav og Ulrik skal sætte DSAUs maillister op i orgmail og få AU IT til at tage imod DSAU mails og viderestille til prodekanus.
+* Rav skal kontakte @lkymia og Nanorama vedr. opsætning af orgmail.
+
 # 2017-07-05
 
 Til stede:
