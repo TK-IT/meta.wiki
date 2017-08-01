@@ -142,8 +142,8 @@ Tip-top tip: `alias docker-compose=docker-compose -f ~docker/compose/docker-comp
 ```
 sudo mkdir -p /home/docker/log/mail
 sudo touch /home/docker/log/mail
-sudo chown 106.111 /home/docker/log /home/docker/log/mail.log
-sudo chmod g+w /home/docker/log /home/docker/log/mail.log
+sudo chown 106.111 /home/docker/log/mail /home/docker/log/mail/mail.log
+sudo chmod g+w /home/docker/log/mail /home/docker/log/mail/mail.log
 docker-compose up -d mail
 ```
 
