@@ -4,7 +4,7 @@ Denne side dokumenterer opsætningen af Postfix og de tilhørende filter-service
 
 # Postfix og venner
 
-Vi bruger et docker-image ved navn `docker-mailserver` ([Docker Store](https://store.docker.com/community/images/tvial/docker-mailserver), [https://github.com/tomav/docker-mailserver/](GitHub)). Sektionen her giver overblik over de enkelte dele af imaget, men nævner ikke meget om konfiguration – det følger senere.
+Vi bruger et docker-image ved navn `docker-mailserver` ([Docker Store](https://store.docker.com/community/images/tvial/docker-mailserver), [GitHub](https://github.com/tomav/docker-mailserver/)). Sektionen her giver overblik over de enkelte dele af imaget, men nævner ikke meget om konfiguration – det følger senere.
 
 ## Postfix-suiten
 Postfix er en suite af daemons, der står for håndtering af indgående og udgående mails, og som håndterer at levere mails til (eventuelle) lokale modtagere. Daemons, der altid kører, er fx
