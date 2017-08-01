@@ -136,3 +136,14 @@ Tip-top tip: `alias docker-compose=docker-compose -f ~docker/compose/docker-comp
 **Opdater image**: `docker pull tvial/docker-mailserver:latest` og genbyg så containeren.
 
 **Genbyg container**: `docker-compose up -d mail`, hvor `-d` gør, at man detacher.
+
+# Oprette ny container (f.eks. til dev environment)
+
+```
+sudo mkdir -p /home/docker/log/mail
+sudo touch /home/docker/log/mail
+sudo chown 106.111 /home/docker/log /home/docker/log/mail.log
+docker-compose up -d mail
+```
+
+Uden `/home/docker/log/mail.log` vil mailserveren stoppe og genstarte lige efter den er færdig med at starte op. Logfilerne skal være skrivbare af syslog:syslog i containeren.
