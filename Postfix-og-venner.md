@@ -113,9 +113,13 @@ Hvis man ændrer i overstående filer er det strengt nødvendigt at genstarte _h
 
 # Start, stop og lignende
 
-Containeren er sat op til at starte ved boot (idet docker kender til docker-compose, og docker kører ved boot). Derudover er containeren sat op til at genstarte, hvis den skulle gå ned.
+Med systemd er docker daemonen sat til at starte ved boot, og ved hjælp af [vores eget systemd unit `docker-compose.service`](https://github.com/TK-IT/prodekanus-docker-compose/blob/master/docker-compose.service) køres `docker-compose start` ved boot af prodekanus.
 
-Al administration af container/image sker med `docker-compose`, der skal kunne se filen `~docker/compose/docker-compose.yml`, så enten skal dit workdir være `~docker/compose` eller også skal `docker-compose` erstattes med `docker-compose -f ~docker/compose/docker-compose.yml`. Videre er det nødvendigt at være medlem af gruppen `docker` (eller bruge `sudo`).
+Tjek vha. `systemctl list-units | grep docker-compose` om `docker-compose.service` kører i systemd. I så fald kan den stoppes, startes, eller genstartes, med en af kommandoerne `sudo systemctl stop/start/restart docker-compose`.
+
+Når man har stoppet `docker-compose.service` vha. kommandoen `sudo systemctl stop docker-compose`, kan man administrere containeren/imaget med kommandoen `docker-compose` således:
+
+Kommandoen `docker-compose` skal kunne se filen `~docker/compose/docker-compose.yml`, så enten skal dit workdir være `~docker/compose` eller også skal du køre kommandoen `docker-compose` med `docker-compose -f ~docker/compose/docker-compose.yml`. Videre er det nødvendigt at være medlem af gruppen `docker` (eller bruge `sudo`).
 
 Tip-top tip: `alias docker-compose=docker-compose -f ~docker/compose/docker-compose.yml`.
 
@@ -142,9 +146,11 @@ Tip-top tip: `alias docker-compose=docker-compose -f ~docker/compose/docker-comp
 ```
 sudo mkdir -p /home/docker/log/mail
 sudo touch /home/docker/log/mail
-sudo chown 106.111 /home/docker/log/mail /home/docker/log/mail/mail.log
+sudo chown 106:111 /home/docker/log/mail /home/docker/log/mail/mail.log
 sudo chmod g+w /home/docker/log/mail /home/docker/log/mail/mail.log
 docker-compose up -d mail
 ```
 
-Uden `/home/docker/log/mail.log` vil mailserveren stoppe og genstarte lige efter den er færdig med at starte op. Logfilerne skal være skrivbare af syslog:syslog i containeren.
+Grunden til at `/home/docker/log/mail.log` laves inden man kører `docker-compose up`, er at mailserveren ellers vil stoppe og genstarte lige efter den er færdig med at starte op.
+
+Logfilerne skal være skrivbare af syslog:syslog i containeren; dvs. uanset hvem der er uid 106 og gid 111 på host-maskinen, skal filen chownes til 106:111, hvilket er syslog:syslog i containeren.
