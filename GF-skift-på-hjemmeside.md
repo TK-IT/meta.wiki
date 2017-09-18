@@ -16,9 +16,13 @@
 
 1. Tilføj underforenings-grupper til BESTs IDM-profiler (CERM+VC i CERMLAUGET, FORM i FORMJUNTAEN, INKA+KASS i KET, NF i NAESTFORMATIONEN, PR+SEKR i SPIRIL)
 
-1. Læg 1 til alle EFUIT-titlers `period` for at EFUIT ikke bliver til GEFUIT osv. med nedenstående kode
+1. Læg 1 til alle EFUIT-titlers `period` for at EFUIT ikke bliver til GEFUIT osv.
+
+   * Hvis du har adgang til `manage.py shell` kan du bruge koden nedenfor.
 
 1. Opret FUer i IDM vha. nedenstående kode og tilføj dem til Hængerlisten og FUCK (og for FUAN også FILF)
+
+   * Hvis du har adgang til `manage.py shell` kan du bruge koden nedenfor. Så mangler du kun at tilføje dem til Hængerlisten, FUCK, og FILF.
 
 På et tidspunkt skal GBESTs adgang fjernes ved at fjerne admin-status (is_staff=False) fra deres Django-brugerobjekter. Dette skal først gøres efter et par uger da f.eks. GSEKR muligvis stadig skal lægge billeder op fra de sidste arrangementer inden GF, og måske skal BEST have hjælp af GBEST til at opdatere ting på hjemmesiden.
 
