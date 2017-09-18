@@ -20,7 +20,7 @@
 
    * Hvis du har adgang til `manage.py shell` kan du bruge koden nedenfor.
 
-1. Opret FUer i IDM vha. nedenstående kode og tilføj dem til Hængerlisten og FUCK (og for FUAN også FILF)
+1. [Opret FUer i IDM](https://www.taagekammeret.dk/admin/idm/profile/add/) inkl. emailadresser (evt. årskort@post.au.dk) og tilføj dem til Hængerlisten og FUCK (og for FUAN også FILF)
 
    * Hvis du har adgang til `manage.py shell` kan du bruge koden nedenfor. Så mangler du kun at tilføje dem til Hængerlisten, FUCK, og FILF.
 
