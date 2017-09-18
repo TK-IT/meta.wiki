@@ -9,12 +9,13 @@
 
 1. Tilføj underforenings-grupper til BESTs IDM-profiler (CERM+VC i CERMLAUGET, FORM i FORMJUNTAEN, INKA+KASS i KET, NF i NAESTFORMATIONEN, PR+SEKR i SPIRIL)
 
-1. Opret FUer i IDM og tilføj dem til Hængerlisten og FUCK (og for FUAN også FILF)
+1. Opret FUer i IDM vha. nedenstående kode og tilføj dem til Hængerlisten og FUCK (og for FUAN også FILF)
 
 På et tidspunkt skal GBESTs adgang fjernes ved at fjerne is_staff fra deres Django-brugerobjekter. Dette skal ikke gøres med det samme da f.eks. GSEKR muligvis stadig skal lægge billeder op fra de sidste arrangementer inden GF.
 
 /Rav
 
+## Kode til oprettelse af BEST
 
 ```python
 from django.contrib.auth.models import User
@@ -48,6 +49,8 @@ for u in users:
         u.groups = groups
 ```
 
+
+## Kode til oprettelse af FU
 
 ```python
 from tkweb.apps.idm.models import Profile, Title
