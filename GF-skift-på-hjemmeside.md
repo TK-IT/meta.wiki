@@ -4,18 +4,23 @@
 
    * NB. Dette ændrer automatisk GF-året på [hjemmesiden](https://www.taagekammeret.dk/bestfu/), i INKA-programmet, og i mailsystemet så BEST@-emailadressen nu går til den nye BEST
 
-1. Kør nedenstående kode i `manage.py shell` for at oprette Django-brugerobjekter (efter du har genereret personlige kodeord med `pwgen` eller lignende)
+1. Opret Django-brugerobjekter til BEST.
 
-1. Tilføj gruppen "INKA" til Django-brugerobjektet for INKA
-   (giver adgang til tket.dk/regnskab)
+   * Hver bruger skal være **aktiv** (is_active=True) og have **admin-status** (is_staff=True) og ikke være superbruger (is_superuser=False)
+
+   * Hver bruger skal være i grupperne `IDM editor`, `Indholdseditor`, `Print`, `Send emails`, og INKA skal desuden være i gruppen `INKA`
+
+   * Hvis du har adgang til `manage.py shell`, kan du køre koden nedenfor efter du har genereret personlige kodeord med `pwgen` eller lignende, og så behøver du kun manuelt tilføje INKA til gruppen INKA.
+
+1. Send email til BEST med deres Django-kodeord og skriv at de skal skifte kodeord ved at gå ind på https://www.taagekammeret.dk/admin/password_change/
 
 1. Tilføj underforenings-grupper til BESTs IDM-profiler (CERM+VC i CERMLAUGET, FORM i FORMJUNTAEN, INKA+KASS i KET, NF i NAESTFORMATIONEN, PR+SEKR i SPIRIL)
 
-1. Opret FUer i IDM vha. nedenstående kode og tilføj dem til Hængerlisten og FUCK (og for FUAN også FILF)
-
 1. Læg 1 til alle EFUIT-titlers `period` for at EFUIT ikke bliver til GEFUIT osv. med nedenstående kode
 
-På et tidspunkt skal GBESTs adgang fjernes ved at fjerne is_staff fra deres Django-brugerobjekter. Dette skal ikke gøres med det samme da f.eks. GSEKR muligvis stadig skal lægge billeder op fra de sidste arrangementer inden GF.
+1. Opret FUer i IDM vha. nedenstående kode og tilføj dem til Hængerlisten og FUCK (og for FUAN også FILF)
+
+På et tidspunkt skal GBESTs adgang fjernes ved at fjerne admin-status (is_staff=False) fra deres Django-brugerobjekter. Dette skal først gøres efter et par uger da f.eks. GSEKR muligvis stadig skal lægge billeder op fra de sidste arrangementer inden GF, og måske skal BEST have hjælp af GBEST til at opdatere ting på hjemmesiden.
 
 /Rav
 
@@ -53,6 +58,14 @@ for u in users:
         u.groups = groups
 ```
 
+## Kode til at opdatere EFU-titler
+
+```python
+from tkweb.apps.idm.models import Title
+from django.db.models import F
+Title.objects.filter(kind='EFU').update(period=F('period')+1)
+```
+
 
 ## Kode til oprettelse af FU
 
@@ -85,12 +98,4 @@ for t in titles:
 	t.profile = t.profile
 	t.clean()
 	t.save()
-```
-
-## Kode til at opdatere EFU-titler
-
-```python
-from tkweb.apps.idm.models import Title
-from django.db.models import F
-Title.objects.filter(kind='EFU').update(period=F('period')+1)
 ```
