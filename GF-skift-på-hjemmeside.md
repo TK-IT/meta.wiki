@@ -11,6 +11,8 @@
 
 1. Opret FUer i IDM vha. nedenstående kode og tilføj dem til Hængerlisten og FUCK (og for FUAN også FILF)
 
+1. Læg 1 til alle EFUIT-titlers `period` for at EFUIT ikke bliver til GEFUIT osv. med nedenstående kode
+
 På et tidspunkt skal GBESTs adgang fjernes ved at fjerne is_staff fra deres Django-brugerobjekter. Dette skal ikke gøres med det samme da f.eks. GSEKR muligvis stadig skal lægge billeder op fra de sidste arrangementer inden GF.
 
 /Rav
@@ -81,4 +83,12 @@ for t in titles:
 	t.profile = t.profile
 	t.clean()
 	t.save()
+```
+
+## Kode til at opdatere EFU-titler
+
+```python
+from tkweb.apps.idm.models import Title
+from django.db.models import F
+Title.objects.filter(kind='EFU').update(period=F('period')+1)
 ```
