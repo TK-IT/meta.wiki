@@ -2,6 +2,8 @@
 
 1. Skift gfår i [constance config](https://www.taagekammeret.dk/admin/constance/config/) (i Django admin)
 
+   * NB. Dette ændrer automatisk GF-året på [hjemmesiden](https://www.taagekammeret.dk/bestfu/), i INKA-programmet, og i mailsystemet så BEST@-emailadressen nu går til den nye BEST
+
 1. Kør nedenstående kode i `manage.py shell` for at oprette Django-brugerobjekter (efter du har genereret personlige kodeord med `pwgen` eller lignende)
 
 1. Tilføj gruppen "INKA" til Django-brugerobjektet for INKA
