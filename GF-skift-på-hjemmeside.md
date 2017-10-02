@@ -26,7 +26,7 @@
 
 1. [Tilføj BEST/FU til krydslisten](https://www.taagekammeret.dk/regnskab/profile/search/)
 
-   * Hvis du har adgang til `manage.py shell` kan du bruger koden nedenfor.
+   * Hvis du har adgang til `manage.py shell` kan du bruge koden nedenfor.
 
 På et tidspunkt skal GBESTs adgang fjernes ved at fjerne admin-status (is_staff=False) fra deres Django-brugerobjekter. Dette skal først gøres efter et par uger da f.eks. GSEKR muligvis stadig skal lægge billeder op fra de sidste arrangementer inden GF, og måske skal BEST have hjælp af GBEST til at opdatere ting på hjemmesiden.
 
