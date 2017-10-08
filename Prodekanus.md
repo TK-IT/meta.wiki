@@ -16,6 +16,10 @@ Medlemmer af UNIX-gruppen `sudo` har sudo-adgang. Medlemmer af gruppen `tkadm` h
 * oehc Oliver Emil Harritslev Christensen (`sudo -u tkammer`)
 * tkammer
 * alkymia Philip Jakobsen
+* mftutor
+* orgmail
+* housa Alexandra Hou
+* fuve Thomas Skovlund Hansen
 
 ### pulerau
 
@@ -77,11 +81,10 @@ På prodekanus:
 * lokaleplan.tket.dk (rav) [GH](https://github.com/Mortal/lokaler)
 * kdruk.dk (rav)
 * j60.tket.dk (rav) [GH](https://github.com/TK-IT/j60adm)
+* matfystutor.dk [GH](https://github.com/matfystutor/web)
+* scitechtinget.dk
 
 ### pulerau
 
-* matfystutor.dk [GH](https://github.com/matfystutor/web)
-* scitechtinget.dk
 * phaust.dk
-* alkymia.dk
-* tk.martinsand.dk
+* nova-aarhus.dk
