@@ -1,3 +1,9 @@
+# 2017-10-21
+
+Tilmeldt:
+
+* Rav Mathias Rav
+
 # 2017-07-21
 
 Til stede:
