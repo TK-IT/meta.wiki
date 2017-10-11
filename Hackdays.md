@@ -5,6 +5,7 @@ Tilmeldt:
 * Rav Mathias Rav
 * FUHI Mathias Dannesbo
 * FURT Martin Sand
+* Kundeservice, måske perhaps. Måske kun for at spise toast.
 
 # 2017-07-21
 
