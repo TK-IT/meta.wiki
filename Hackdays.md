@@ -6,8 +6,8 @@ Tilmeldt:
 * FUHI Mathias Dannesbo
 * FURT Martin Sand
 * Kundeservice, måske perhaps. Måske kun for at spise toast.
-* SEKR Per Høgfeldt
-* INKA Klaus Olesen
+* SEKR Per Høgfeldt (arbejder på [#6](https://github.com/TK-IT/meta/issues/6))
+* INKA Klaus Olesen (arbejder på [#6](https://github.com/TK-IT/meta/issues/6))
 
 # 2017-07-21
 
