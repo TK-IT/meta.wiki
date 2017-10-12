@@ -6,6 +6,8 @@ Tilmeldt:
 * FUHI Mathias Dannesbo
 * FURT Martin Sand
 * Kundeservice, måske perhaps. Måske kun for at spise toast.
+* SEKR Per Høgfeldt
+* INKA Klaus Olesen
 
 # 2017-07-21
 
