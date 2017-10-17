@@ -9,6 +9,10 @@ Tilmeldt:
 * SEKR Per Høgfeldt (arbejder på [#6](https://github.com/TK-IT/meta/issues/6))
 * INKA Klaus Olesen (arbejder på [#6](https://github.com/TK-IT/meta/issues/6))
 
+Afbud:
+
+* Esben Bjerre (sommerhus)
+
 # 2017-07-21
 
 Til stede:
