@@ -36,6 +36,12 @@ Målet med prodekanus må være at køre alting i docker. På den måde er vi tv
 
 Rav har sendt mail til BEST med hvordan de sætter deres personlige Gmail/Hotmail-konti op til at sende fra deres @TAAGEKAMMERET.dk-adresser.
 
+FUHI har lavet en Dockerfile og en docker-compose fil til tkweb. Den kan bygge og køre webserveren og køre et postgres database-image, men det tager lang tid at bygge containeren når man har lavet en kodeændring da alle requirements skal installeres på ny. Der findes en artikel ["How to containerize your Django application with Docker and compose on OSX"](http://www.aidanlister.com/2014/12/how-to-containerize-your-django-application-with-docker-and-fig/), men den foreslår at mounte projektets kode på hosten som en volume i containeren, hvilket virker dumt.
+
+Det kunne være rart at snakke med Johan eller FUET eller nogen andre der ved noget om Docker og finde ud af hvordan man gør det smart.
+
+FUHI har fikset VC-bogen.
+
 
 # 2017-07-21
 
