@@ -15,13 +15,14 @@ Afbud:
 
 Ting vi vil arbejde på:
 
-* Eval-wiki -- evt bare ShareLaTeX? (BEST prioritet) [#3](https://github.com/TK-IT/meta/issues/3)
-* Dockerize alting (tech debt)
+* Dockerize alting (tech debt): web+regnskab+uniprint [#18](https://github.com/TK-IT/meta/issues/18), tkmail, tutormail, orgmail, mailhole
+* [Diverse web bugs](https://github.com/TK-IT/web/issues?q=is%3Aopen+is%3Aissue+label%3Abug): 103, 104, 111, 145, 146, 149
 * SMTP-server [#2](https://github.com/TK-IT/meta/issues/2)
-* Sangbogsgenerator [#7](https://github.com/TK-IT/meta/issues/7)
 * BEST backend [web#140](https://github.com/TK-IT/web/issues/140)
-* [Fem web bugs](https://github.com/TK-IT/web/issues?q=is%3Aopen+is%3Aissue+label%3Abug): 103, 104, 111, 145, 146
-
+* Eval-wiki -- evt bare ShareLaTeX? (BEST prioritet) [#3](https://github.com/TK-IT/meta/issues/3)
+* Sangbogsgenerator [#7](https://github.com/TK-IT/meta/issues/7) -- eller måske bare rydde op i CERMs sangbogs-TeX og putte det i et ShareLaTeX-projekt
+* Tilmeldingssystem til barplaner [#6](https://github.com/TK-IT/meta/issues/6)
+* Lave toast (devops)
 
 # 2017-07-21
 
