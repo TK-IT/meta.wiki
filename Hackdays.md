@@ -15,7 +15,7 @@ Afbud:
 
 Ting vi vil arbejde på:
 
-* Dockerize alting (tech debt): web+regnskab+uniprint [#18](https://github.com/TK-IT/meta/issues/18), tkmail, tutormail, orgmail, mailhole
+* Dockerize alting (tech debt) [#21](https://github.com/TK-IT/meta/issues/21)
 * [Diverse web bugs](https://github.com/TK-IT/web/issues?q=is%3Aopen+is%3Aissue+label%3Abug): 103, 104, 111, 145, 146, 149
 * SMTP-server [#2](https://github.com/TK-IT/meta/issues/2)
 * BEST backend [web#140](https://github.com/TK-IT/web/issues/140)
