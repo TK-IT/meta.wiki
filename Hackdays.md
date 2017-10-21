@@ -30,6 +30,13 @@ Nye projekter og andre ting vi også gerne vil lave:
 * tktitler v1.0 -- mangler documentation review [tktitler#11](https://github.com/TK-IT/tktitler/issues/11)
 
 
+## Referat
+
+Målet med prodekanus må være at køre alting i docker. På den måde er vi tvunget til at dokumentere hvordan det er sat op. Problemet med at køre en gammeldags monolitisk Linux-server er at man som standard ikke dokumenterer konfiguration: Der er ingen der tvinger sysadminen til at skrive ned hvorfor høn ændrer i `/etc/apache2/httpd.conf`. Med Docker er man tvunget til at starte ting op fra Dockerfiles, og det er mere naturligt at versionsstyre disse end det er at versionsstyre `/etc`.
+
+Rav har sendt mail til BEST med hvordan de sætter deres personlige Gmail/Hotmail-konti op til at sende fra deres @TAAGEKAMMERET.dk-adresser.
+
+
 # 2017-07-21
 
 Til stede:
