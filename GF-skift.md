@@ -1,3 +1,7 @@
+Når der efter TÅGEKAMMERETs generalforsamling er valgt en ny bestyrelse og et nyt festudvalg, skal hjemmesiden og den udgående SMTP-server opdateres.
+
+# GF skift på hjemmeside
+
 1. Find BEST-medlemmer i [IDM admin](https://www.taagekammeret.dk/admin/idm/profile/) og tilføj BEST-titler til dem
 
 1. Skift gfår i [constance config](https://www.taagekammeret.dk/admin/constance/config/) (i Django admin)
@@ -123,3 +127,12 @@ now = timezone.now()
 for pk in profiles - existing:
     SheetStatus.objects.create(profile_id=pk, start_time=now, created_by=me, created_time=now)
 ```
+
+# Nye SMTP-brugere
+
+1. Generér nye SMTP-kodeord med kommandoen `pwgen -sy 48 8`
+1. Tilføj disse nye kodeord til `~docker/compose/config/postfix-accounts/postfix-accounts.txt` på prodekanus
+1. Kør `~docker/compose/config/postfix-accounts.sh` for at opdatere `~docker/compose/config/postfix-accounts`
+1. Opdatér `~docker/compose/config/sender_login_map`
+1. Kør `docker-compose -f ~docker/compose/docker-compose.yml exec mail postmap /tmp/docker-mailserver/sender_login_map`
+1. Genstart containeren med `sudo systemctl restart docker-compose`
