@@ -13,7 +13,7 @@ Afbud:
 * Esben Bjerre (sommerhus)
 * Kundeservice (leger med nyt WiFi AP)
 
-Ting vi vil arbejde på:
+Ting vi vil arbejde på: (Primært technical debt-ting.)
 
 * Dockerize alting (tech debt) [#21](https://github.com/TK-IT/meta/issues/21) (FUHI, men kun i et par timer så det ikke tager hele dagen)
 * [Diverse web bugs](https://github.com/TK-IT/web/issues?q=is%3Aopen+is%3Aissue+label%3Abug): 103, 104, 111, 145, 146, 149 (FURT)
@@ -22,14 +22,13 @@ Ting vi vil arbejde på:
 * Tilmeldingssystem til barplaner [#6](https://github.com/TK-IT/meta/issues/6) (SEKR, og INKA hvis han kommer forbi)
 * Lave toast (alle)
 
-Ting vi laver en anden gang:
+Nye projekter og andre ting vi også gerne vil lave:
 
 * Eval-wiki -- evt bare ShareLaTeX? (BEST prioritet) [#3](https://github.com/TK-IT/meta/issues/3)
 * Sangbogsgenerator [#7](https://github.com/TK-IT/meta/issues/7) -- eller måske bare rydde op i CERMs sangbogs-TeX og putte det i et ShareLaTeX-projekt
 * Repræsentation af EFUIT-titler [web#139](https://github.com/TK-IT/web/issues/139)
 * tktitler v1.0 -- mangler documentation review [tktitler#11](https://github.com/TK-IT/tktitler/issues/11)
 
-(Rationale: Vi vil hellere rydde op i tech debt end begynde på nye ting.)
 
 # 2017-07-21
 
