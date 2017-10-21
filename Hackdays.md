@@ -13,6 +13,16 @@ Afbud:
 * Esben Bjerre (sommerhus)
 * Kundeservice (leger med nyt WiFi AP)
 
+Ting vi vil arbejde på:
+
+* Eval-wiki -- evt bare ShareLaTeX? (BEST prioritet) [#3](https://github.com/TK-IT/meta/issues/3)
+* Dockerize alting (tech debt)
+* SMTP-server [#2](https://github.com/TK-IT/meta/issues/2)
+* Sangbogsgenerator [#7](https://github.com/TK-IT/meta/issues/7)
+* BEST backend [web#140](https://github.com/TK-IT/web/issues/140)
+* [Fem web bugs](https://github.com/TK-IT/web/issues?q=is%3Aopen+is%3Aissue+label%3Abug): 103, 104, 111, 145, 146
+
+
 # 2017-07-21
 
 Til stede:
