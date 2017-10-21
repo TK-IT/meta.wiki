@@ -15,14 +15,19 @@ Afbud:
 
 Ting vi vil arbejde på:
 
-* Dockerize alting (tech debt) [#21](https://github.com/TK-IT/meta/issues/21)
-* [Diverse web bugs](https://github.com/TK-IT/web/issues?q=is%3Aopen+is%3Aissue+label%3Abug): 103, 104, 111, 145, 146, 149
-* SMTP-server [#2](https://github.com/TK-IT/meta/issues/2)
-* BEST backend [web#140](https://github.com/TK-IT/web/issues/140)
+* Dockerize alting (tech debt) [#21](https://github.com/TK-IT/meta/issues/21) (FUHI, men kun i et par timer så det ikke tager hele dagen)
+* [Diverse web bugs](https://github.com/TK-IT/web/issues?q=is%3Aopen+is%3Aissue+label%3Abug): 103, 104, 111, 145, 146, 149 (FURT)
+* SMTP-server [#2](https://github.com/TK-IT/meta/issues/2) (Rav)
+* BEST backend [web#140](https://github.com/TK-IT/web/issues/140) (FUHI, efter dockerizing)
+* Tilmeldingssystem til barplaner [#6](https://github.com/TK-IT/meta/issues/6) (SEKR, og INKA hvis han kommer forbi)
+* Lave toast (alle)
+
+Ting vi laver en anden gang:
+
 * Eval-wiki -- evt bare ShareLaTeX? (BEST prioritet) [#3](https://github.com/TK-IT/meta/issues/3)
 * Sangbogsgenerator [#7](https://github.com/TK-IT/meta/issues/7) -- eller måske bare rydde op i CERMs sangbogs-TeX og putte det i et ShareLaTeX-projekt
-* Tilmeldingssystem til barplaner [#6](https://github.com/TK-IT/meta/issues/6)
-* Lave toast (devops)
+
+(Rationale: Vi vil hellere rydde op i tech debt end begynde på nye ting.)
 
 # 2017-07-21
 
