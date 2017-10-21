@@ -5,13 +5,13 @@ Tilmeldt:
 * Rav Mathias Rav
 * FUHI Mathias Dannesbo
 * FURT Martin Sand (Småting, f.eks. [#4](https://github.com/TK-IT/meta/issues/4))
-* Kundeservice, måske perhaps. Måske kun for at spise toast.
 * SEKR Per Høgfeldt (arbejder på [#6](https://github.com/TK-IT/meta/issues/6))
 * INKA Klaus Olesen (arbejder på [#6](https://github.com/TK-IT/meta/issues/6))
 
 Afbud:
 
 * Esben Bjerre (sommerhus)
+* Kundeservice (leger med nyt WiFi AP)
 
 # 2017-07-21
 
