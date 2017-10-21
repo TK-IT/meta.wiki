@@ -27,7 +27,7 @@ Ting vi laver en anden gang:
 * Eval-wiki -- evt bare ShareLaTeX? (BEST prioritet) [#3](https://github.com/TK-IT/meta/issues/3)
 * Sangbogsgenerator [#7](https://github.com/TK-IT/meta/issues/7) -- eller måske bare rydde op i CERMs sangbogs-TeX og putte det i et ShareLaTeX-projekt
 * Repræsentation af EFUIT-titler [web#139](https://github.com/TK-IT/web/issues/139)
-* tktitler v1.0 -- mangler documentation review
+* tktitler v1.0 -- mangler documentation review [tktitler#11](https://github.com/TK-IT/tktitler/issues/11)
 
 (Rationale: Vi vil hellere rydde op i tech debt end begynde på nye ting.)
 
