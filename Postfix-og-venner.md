@@ -80,7 +80,9 @@ Meget er muligt, men interessant for os er indholdet af mappen `config` i `~dock
 
 * Filen `~docker/compose/config/smtp_transport`, der fastsætter, hvordan domæner routes til specifikke SMTP-servere, for eksempel og i særdeleshed videredelegering af vores domæner til vores SMTP-servere. Der gælder særlige forhold for denne fil; se nedenfor om konfigurationen.
 
-* Filen `~docker/compose/config/postfix-accounts.cf`, der fastsætter brugere, der har lokal delivery, dvs. hvis mails ender på `prodekanus` og som kan tilgås med IMAP. Disse brugere kan også logge ind på Postfix og bruge den som relay, lige bortset fra, at portene 25 og 587 er blokeret af AU IT for udefrakommende trafik – og sådan skal det forblive jf. en aftale med dem om, at de håndterer al mail, der går ind i og ud af AU's net.
+* Filen `~docker/compose/config/postfix-accounts.cf`, der fastsætter brugernavne og hashede kodeord der bruges til at logge ind via SMTP/STARTTLS port 587 (åben for internettet) og via IMAPS port 993 (blokeret i AU ITs firewall). Denne fil genereres ud fra `~docker/compose/config/postfix-accounts/postfix-accounts.txt` af `~docker/compose/config/postfix-accounts.sh`.
+
+* Filen `~docker/compose/config/sender_login_map`, der kobler SMTP-brugere til kuvert-afsender-adresser.
 
 * Filen `~docker/compose/config/postfix-virtual.cf`, der angiver aliasser for mailadresser, der ellers ville have lokal delivery.
 
@@ -96,18 +98,20 @@ Alle mails, der leveres til Postfix (portene 25 (SMTP) og 587 (SMTPS)), filtrere
 
 * ekspandere aliasser fra `~docker/compose/config/postfix-virtual.cf` og genstarte leverancen,
 * levere mails lokalt til folk i `~docker/compose/config/postfix-accounts.cf`,
-* sende mailen til én af vores SMTP-servere, hvis domænet er kendt i `~docker/compose/config/smpt_transport`,
+* sende mailen til én af vores SMTP-servere, hvis domænet er kendt i `~docker/compose/config/smtp_transport`,
 * sprøjte mailen videre ud på nettet via `smtp01.uni.au.dk` grundet ukendt domæne.
 
-Postfix er ikke et åbent relay, og kun hvis mailen oprindeligt er sendt til et domæne, som vi håndterer, kan mailen nå videresendelse via `smtp01.uni.au.dk`. Eneste undtagelse er, hvis man via SSH laver en tunnel, i hvilket tilfælde man kan bruge prodekanus som udgående SMTP server. (Men det bør man lade være med, jf. vores aftale med AU IT!)
+Postfix er ikke et åbent relay: Mailen videresendes kun via `smtp01.uni.au.dk` hvis mailen oprindeligt er sendt til et domæne, som vi håndterer, og dermed videresendt af et program på prodekanus, eller hvis mailen er sendt af en SMTP-bruger der er logget ind.
 
 ## Ændring af konfigurationen
 
 Hvis man ændrer i overstående filer er det strengt nødvendigt at genstarte _hele containeren!_ Man kunne tænke, at bruge `postfix reload` inde i containeren, men det er ikke tilfældet, idet filerne kun læses af opstartsscriptet `start-mailserver.sh`
 
-**UNDTAGELSE 1**: Ved ændringer af `~docker/compose/config/smtp_transport` er det ikke nødvendigt at genstarte containeren, men det _er nødvendigt_ at køre `postmap` på filen. Det kan gøres uden for containeren (når den kører) med:
+**UNDTAGELSE 1**: Ved ændringer af `~docker/compose/config/smtp_transport` eller `~docker/compose/config/sender_login_map` er det ikke nødvendigt at genstarte containeren, men det _er nødvendigt_ at køre `postmap` på filen. Det kan gøres uden for containeren (når den kører) med en af kommandoerne:
 
     docker-compose -f ~docker/compose/docker-compose.yml exec mail postmap /tmp/docker-mailserver/smtp_transport
+
+    docker-compose -f ~docker/compose/docker-compose.yml exec mail postmap /tmp/docker-mailserver/sender_login_map
 
 **UNDTAGELSE 2**: Jf. `man docker-compose` bør man ved ændringer af `docker-compose.yml` ikke bare genstarten men genbygge containeren.
 
