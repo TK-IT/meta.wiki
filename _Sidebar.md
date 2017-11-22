@@ -1,4 +1,4 @@
-* [Hackdays](https://github.com/TK-IT/meta/wiki/Hackdays) (referater+tilmelding)
+* [Hackdays](https://github.com/TK-IT/meta/wiki/Hackdays)
 
 **Aktuel dokumentation**
 
