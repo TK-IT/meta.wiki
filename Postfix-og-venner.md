@@ -127,11 +127,11 @@ Kommandoen `docker-compose` skal kunne se filen `~docker/compose/docker-compose.
 
 Tip-top tip: `alias docker-compose=docker-compose -f ~docker/compose/docker-compose.yml`.
 
-**Start af containeren**: `docker-compose start mail`.
+**Start af containeren**: `systemctl start docker-compose` (som kører `docker-compose start mail`)
 
-**Stop af containeren**: `docker-compose stop mail`.
+**Stop af containeren**: `systemctl stop docker-compose` (som kører `docker-compose stop mail`)
 
-**Genstart af containeren**: ~~`docker-compose restart mail`~~ Af uransaglige årsager vil dette bevirke, at der ikke skrives til mailloggen, så `docker-compose stop mail; sleep 5; docker-compose start mail`.
+**Genstart af containeren**: `systemctl restart docker-compose` (som kører `docker-compose stop mail; sleep 5; docker-compose start mail`. Af uransaglige årsager virker ~~`docker-compose restart mail`~~ ikke, da det gør at der ikke skrives til mailloggen)
 
 **Se containerens log**: `docker-compose logs mail` der viser både dockers log og maillog. Hvis man bruger `docker-compose logs -f mail` vil man følge loggen live. Hvis man alene vil `grep`e mailloggen, bør man nok bruge `docker-compose exec mail grep <pattern> /var/log/mail/mail.log`.
 
