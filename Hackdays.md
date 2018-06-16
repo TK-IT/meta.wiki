@@ -1,3 +1,11 @@
+# 2018-06-24
+
+Kommer:
+* Rav Mathias Rav
+* FUHI Mathias Dannesbo
+
+Afbud:
+
 # 2017-10-21
 
 Til stede:
