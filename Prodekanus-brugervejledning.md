@@ -20,6 +20,8 @@ modtaget jeres nøgle og oprettet brugeren.
 Installér FileZilla.
 https://filezilla-project.org/download.php?type=client
 
+Installér [AU VPN](https://matfystutor.dk/wiki/VPN). Man skal enten være på eduroam på AU, eller på AUs VPN, for at tilgå prodekanus via SSH eller FileZilla.
+
 I FileZilla:
 
 * Site Manager (Ctrl-S)
