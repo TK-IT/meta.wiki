@@ -11,33 +11,31 @@ Serveren er en erstatning for serveren pulerau.scitechtinget.dk, etableret 18. j
 Medlemmer af UNIX-gruppen `sudo` har sudo-adgang. Medlemmer af gruppen `tkadm` har adgang til `sudo -u tkammer`.
 
 * Personer:
-** `rav` Mathias Rav (sudo)
-
-
-** `neic` Mathias Dannesbo (sudo)
-** `svif` Steffen Videbæk Fredsgaard (sudo)
-** `oehc` Oliver Emil Harritslev Christensen (`sudo -u tkammer`)
-** `housa` Alexandra Hou
-** `fuve` Thomas Skovlund Hansen
-** `dorte` Dorte Thrige Plauborg
+  * `rav` Mathias Rav (sudo)
+  * `neic` Mathias Dannesbo (sudo)
+  * `svif` Steffen Videbæk Fredsgaard (sudo)
+  * `oehc` Oliver Emil Harritslev Christensen (`sudo -u tkammer`)
+  * `housa` Alexandra Hou
+  * `fuve` Thomas Skovlund Hansen
+  * `dorte` Dorte Thrige Plauborg
 * Foreninger:
-** `tkammer` TÅGEKAMMERET `*@taagekammeret.dk` https://TAAGEKAMMERET.dk https://TÅGEKAMMERET.dk https://tket.dk
-** `alkymia` @lkymia (styret af Philip Jakobsen) `*@alkymia.dk` http://alkymia.dk
-** `mftutor` Mat/Fys-Tutorgruppen `*@matfystutor.dk` https://matfystutor.dk
-** `phaust` Ph.d.-foreningen på Scitech http://phaust.dk
-** `nova` NOVA http://nova-aarhus.dk
-** `madsfoek` Mads Føk `*@madsfoek.dk`
-** KDRUK `*@kdruk.dk` http://kdruk.dk
-** Nanorama `*@nanorama.dk`
-** Datalogisk Studenterforening `*@dsau.dk`
+  * `tkammer` TÅGEKAMMERET `*@taagekammeret.dk` https://TAAGEKAMMERET.dk https://TÅGEKAMMERET.dk https://tket.dk
+  * `alkymia` @lkymia (styret af Philip Jakobsen) `*@alkymia.dk` http://alkymia.dk
+  * `mftutor` Mat/Fys-Tutorgruppen `*@matfystutor.dk` https://matfystutor.dk
+  * `phaust` Ph.d.-foreningen på Scitech http://phaust.dk
+  * `nova` NOVA http://nova-aarhus.dk
+  * `madsfoek` Mads Føk `*@madsfoek.dk`
+  * KDRUK `*@kdruk.dk` http://kdruk.dk
+  * Nanorama `*@nanorama.dk`
+  * Datalogisk Studenterforening `*@dsau.dk`
 * Kommende foreninger (pr. juli 2018):
-** `euler` Eulers Venner http://euler.au.dk
-** `moef` Foreningen for Matematik-Økonomer http://moef.au.dk
-** `madsfoek` Mads Føk http://madsfoek.dk
-** `huejunta` Huejuntaen på Fysik http://huejunta.au.dk
+  * `euler` Eulers Venner http://euler.au.dk
+  * `moef` Foreningen for Matematik-Økonomer http://moef.au.dk
+  * `madsfoek` Mads Føk http://madsfoek.dk
+  * `huejunta` Huejuntaen på Fysik http://huejunta.au.dk
 * Projekter der ikke er knyttet nogen forening:
-** `orgmail` http://orgmail.tket.dk
-** Scitechtinget `*@scitechtinget.dk`
-** En kasse i en festforening https://enkasseienfestforening.dk
-** https://j60.tket.dk
-** https://mail.tket.dk
+  * `orgmail` http://orgmail.tket.dk
+  * Scitechtinget `*@scitechtinget.dk`
+  * En kasse i en festforening https://enkasseienfestforening.dk
+  * https://j60.tket.dk
+  * https://mail.tket.dk
