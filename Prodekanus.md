@@ -12,6 +12,8 @@ Medlemmer af UNIX-gruppen `sudo` har sudo-adgang. Medlemmer af gruppen `tkadm` h
 
 * Personer:
 ** `rav` Mathias Rav (sudo)
+
+
 ** `neic` Mathias Dannesbo (sudo)
 ** `svif` Steffen Videbæk Fredsgaard (sudo)
 ** `oehc` Oliver Emil Harritslev Christensen (`sudo -u tkammer`)
