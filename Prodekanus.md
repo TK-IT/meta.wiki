@@ -6,43 +6,36 @@ Serveren er en erstatning for serveren pulerau.scitechtinget.dk, etableret 18. j
 
 **AU IT-kontakt:** Hvis prodekanus går ned, kan Michael Glad i AU IT kontaktes for at få den genstartet.
 
-## Brugerkonti
+## Brugerkonti, emaildomæner, hjemmesider
 
 Medlemmer af UNIX-gruppen `sudo` har sudo-adgang. Medlemmer af gruppen `tkadm` har adgang til `sudo -u tkammer`.
 
-* rav Mathias Rav (sudo)
-* neic Mathias Dannesbo (sudo)
-* svif Steffen Videbæk Fredsgaard (sudo)
-* oehc Oliver Emil Harritslev Christensen (`sudo -u tkammer`)
-* housa Alexandra Hou
-* fuve Thomas Skovlund Hansen
-* dorte Dorte Thrige Plauborg
-
-* tkammer TÅGEKAMMERET
-* alkymia @lkymia (styret af Philip Jakobsen)
-* mftutor Mat/Fys-Tutorgruppen
-* orgmail orgmail.tket.dk
-* phaust Ph.d.-foreningen på Scitech
-* nova NOVA
-* madsfoek Mads Føk
-* euler Eulers Venner
-* moef Foreningen for Matematik-Økonomer
-* madsfoek Mads Føk
-* huejunta Huejuntaen på Fysik
-
-## Hjemmesider
-
-* TAAGEKAMMERET.dk + TÅGEKAMMERET.dk + tket.dk (neic+rav) [GH](https://github.com/TK-IT/web)
-* enkasseienfestforening.dk (rav) [GH](https://github.com/TK-IT/kasse)
-* mail.tket.dk (rav) [GH](https://github.com/TK-IT/mailhole)
-* lokaleplan.tket.dk (rav) [GH](https://github.com/Mortal/lokaler)
-* kdruk.dk (rav)
-* j60.tket.dk (rav) [GH](https://github.com/TK-IT/j60adm)
-* matfystutor.dk [GH](https://github.com/matfystutor/web)
-* scitechtinget.dk
-* phaust.dk
-* nova-aarhus.dk
-* euler.au.dk
-* moef.au.dk
-* madsfoek.dk
-* huejunta.au.dk
+* Personer:
+** `rav` Mathias Rav (sudo)
+** `neic` Mathias Dannesbo (sudo)
+** `svif` Steffen Videbæk Fredsgaard (sudo)
+** `oehc` Oliver Emil Harritslev Christensen (`sudo -u tkammer`)
+** `housa` Alexandra Hou
+** `fuve` Thomas Skovlund Hansen
+** `dorte` Dorte Thrige Plauborg
+* Foreninger:
+** `tkammer` TÅGEKAMMERET `*@taagekammeret.dk` https://TAAGEKAMMERET.dk https://TÅGEKAMMERET.dk https://tket.dk
+** `alkymia` @lkymia (styret af Philip Jakobsen) `*@alkymia.dk` http://alkymia.dk
+** `mftutor` Mat/Fys-Tutorgruppen `*@matfystutor.dk` https://matfystutor.dk
+** `phaust` Ph.d.-foreningen på Scitech http://phaust.dk
+** `nova` NOVA http://nova-aarhus.dk
+** `madsfoek` Mads Føk `*@madsfoek.dk`
+** KDRUK `*@kdruk.dk` http://kdruk.dk
+** Nanorama `*@nanorama.dk`
+** Datalogisk Studenterforening `*@dsau.dk`
+* Kommende foreninger (pr. juli 2018):
+** `euler` Eulers Venner http://euler.au.dk
+** `moef` Foreningen for Matematik-Økonomer http://moef.au.dk
+** `madsfoek` Mads Føk http://madsfoek.dk
+** `huejunta` Huejuntaen på Fysik http://huejunta.au.dk
+* Projekter der ikke er knyttet nogen forening:
+** `orgmail` http://orgmail.tket.dk
+** Scitechtinget `*@scitechtinget.dk`
+** En kasse i en festforening https://enkasseienfestforening.dk
+** https://j60.tket.dk
+** https://mail.tket.dk
