@@ -1,3 +1,5 @@
+# Windows
+
 ## Generel adgang til prodekanus via SSH
 
 Installér PuTTY (den der hedder Windows Installer, 64-bit) fra
@@ -33,3 +35,18 @@ I FileZilla:
 
 Edit -> Settings -> Connection - SFTP -> Add keyfile...
 - vælg private key gemt via PuTTYgen
+
+# Mac/Linux
+
+* Kør `ssh-keygen -f ~/.ssh/id_rsa_BRUGERNAVN` og send filen `~/.ssh/id_rsa_BRUGERNAVN.pub` til Prodekanus-admin.
+* Opret filen `~/.ssh/config` med følgende:
+```
+Host prodekanus
+HostName prodekanus.studorg.au.dk
+User BRUGERNAVN
+IdentityFile ~/.ssh/id_rsa_BRUGERNAVN
+```
+
+Prodekanus-admin skal oprette en bruger
+og tilføje public key til /home/BRUGERNAVN/.ssh/authorized_keys.
+Når Prodekanus-admin har modtaget jeres nøgle og oprettet brugeren, kan du logge ind med kommandoen `ssh prodekanus`.
