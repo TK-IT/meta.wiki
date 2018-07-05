@@ -28,11 +28,11 @@ Medlemmer af UNIX-gruppen `sudo` har sudo-adgang. Medlemmer af gruppen `tkadm` h
   * KDRUK `*@kdruk.dk` http://kdruk.dk
   * Nanorama `*@nanorama.dk`
   * Datalogisk Studenterforening `*@dsau.dk`
-* Kommende foreninger (pr. juli 2018):
   * `euler` Eulers Venner http://euler.au.dk
   * `moef` Foreningen for Matematik-Økonomer http://moef.au.dk
-  * `madsfoek` Mads Føk http://madsfoek.dk
   * `huejunta` Huejuntaen på Fysik http://huejunta.au.dk
+* Kommende foreninger (pr. juli 2018):
+  * `madsfoek` Mads Føk http://madsfoek.dk
 * Projekter der ikke er knyttet nogen forening:
   * `orgmail` http://orgmail.tket.dk
   * Scitechtinget `*@scitechtinget.dk`
