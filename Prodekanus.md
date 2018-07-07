@@ -26,10 +26,10 @@ Medlemmer af UNIX-gruppen `sudo` har sudo-adgang. Medlemmer af gruppen `tkadm` h
   * `~phaust` Ph.d.-foreningen på Scitech http://phaust.dk
   * `~nova` NOVA http://nova-aarhus.dk
   * `~madsfoek` Mads Føk `*@madsfoek.dk` http://madsfoek.dk
-  * KDRUK `*@kdruk.dk` http://kdruk.dk (ligger under `~rav`)
+  * KDRUK `*@kdruk.dk` https://kdruk.dk (ligger under `~rav`)
   * Nanorama `*@nanorama.dk`
   * Datalogisk Studenterforening `*@dsau.dk`
-  * `~euler` Eulers Venner http://euler.au.dk
+  * `~euler` Eulers Venner http://www.euler.au.dk
   * `~moef` Foreningen for Matematik-Økonomer http://moef.au.dk
   * `~huejunta` Huejuntaen på Fysik http://huejunta.au.dk
 * Projekter der ikke er knyttet nogen forening:
