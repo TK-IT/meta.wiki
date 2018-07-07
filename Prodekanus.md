@@ -25,15 +25,13 @@ Medlemmer af UNIX-gruppen `sudo` har sudo-adgang. Medlemmer af gruppen `tkadm` h
   * `~mftutor` Mat/Fys-Tutorgruppen `*@matfystutor.dk` https://matfystutor.dk
   * `~phaust` Ph.d.-foreningen på Scitech http://phaust.dk
   * `~nova` NOVA http://nova-aarhus.dk
-  * `~madsfoek` Mads Føk `*@madsfoek.dk`
+  * `~madsfoek` Mads Føk `*@madsfoek.dk` http://madsfoek.dk
   * KDRUK `*@kdruk.dk` http://kdruk.dk (ligger under `~rav`)
   * Nanorama `*@nanorama.dk`
   * Datalogisk Studenterforening `*@dsau.dk`
   * `~euler` Eulers Venner http://euler.au.dk
   * `~moef` Foreningen for Matematik-Økonomer http://moef.au.dk
   * `~huejunta` Huejuntaen på Fysik http://huejunta.au.dk
-* Kommende foreninger (pr. juli 2018):
-  * `~madsfoek` Mads Føk http://madsfoek.dk
 * Projekter der ikke er knyttet nogen forening:
   * `~orgmail` http://orgmail.tket.dk
   * Scitechtinget `*@scitechtinget.dk`
