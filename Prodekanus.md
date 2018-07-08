@@ -11,6 +11,8 @@ Serveren er en erstatning for serveren pulerau.scitechtinget.dk, etableret 18. j
 
 Medlemmer af UNIX-gruppen `sudo` har sudo-adgang. Medlemmer af gruppen `tkadm` har adgang til `sudo -u tkammer`.
 
+Hver forenings PHP-website kører under den pågældende forenings UNIX-bruger (siden 2018-07-08). Mat/Fys-Tutorgruppens og KDRUKs Django-hjemmesider kører også under de pågældende brugere. TKs Django-hjemmeside er nødt til at køre som `www-data`, da den bruger NumPy og derfor skal køre med `WSGIProcessGroup %{GLOBAL}`.
+
 * Personer:
   * `~rav` Mathias Rav (sudo)
   * `~neic` Mathias Dannesbo (sudo)
@@ -26,7 +28,7 @@ Medlemmer af UNIX-gruppen `sudo` har sudo-adgang. Medlemmer af gruppen `tkadm` h
   * `~phaust` Ph.d.-foreningen på Scitech http://phaust.dk
   * `~nova` NOVA http://nova-aarhus.dk
   * `~madsfoek` Mads Føk `*@madsfoek.dk` http://madsfoek.dk
-  * KDRUK `*@kdruk.dk` https://kdruk.dk (ligger under `~rav`)
+  * `~kdruk` KDRUK `*@kdruk.dk` https://kdruk.dk
   * Nanorama `*@nanorama.dk`
   * Datalogisk Studenterforening `*@dsau.dk`
   * `~euler` Eulers Venner http://www.euler.au.dk
