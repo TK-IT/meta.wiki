@@ -31,14 +31,14 @@ I FileZilla:
 * Host: prodekanus.studorg.au.dk
 * Protocol: SFTP
 * Logon type: Interactive
-* User: BRUGERNAVN
+* User: Dit brugernavn til prodekanus som du har fået af prodekanus-admin
 
 Edit -> Settings -> Connection - SFTP -> Add keyfile...
 - vælg private key gemt via PuTTYgen
 
 # Mac/Linux
 
-* Kør `ssh-keygen -f ~/.ssh/id_rsa_BRUGERNAVN` og send filen `~/.ssh/id_rsa_BRUGERNAVN.pub` til Prodekanus-admin.
+* Kør `ssh-keygen -f ~/.ssh/id_rsa_BRUGERNAVN` (erstat BRUGERNAVN med dit prodekanus-brugernavn) og send filen `~/.ssh/id_rsa_BRUGERNAVN.pub` til Prodekanus-admin.
 * Opret filen `~/.ssh/config` med følgende:
 ```
 Host prodekanus
@@ -46,6 +46,8 @@ HostName prodekanus.studorg.au.dk
 User BRUGERNAVN
 IdentityFile ~/.ssh/id_rsa_BRUGERNAVN
 ```
+
+(erstat BRUGERNAVN med dit prodekanus-brugernavn) 
 
 Prodekanus-admin skal oprette en bruger
 og tilføje public key til /home/BRUGERNAVN/.ssh/authorized_keys.
