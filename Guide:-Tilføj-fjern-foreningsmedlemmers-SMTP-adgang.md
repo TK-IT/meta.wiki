@@ -10,7 +10,7 @@ Vælg et brugernavn til medlemmet.
 
    `adduser.sh` vil bede dig om at skrive et brugernavn, og så genererer den et kodeord automatisk og gemmer det i `postfix-accounts.txt`.
 
-1. `cd ..`
+1. `cd /home/docker/compose/config`
 
 1. `./postfix-accounts.sh`
 
@@ -24,7 +24,7 @@ Vælg et brugernavn til medlemmet.
 
 1. På prodekanus, kør `sudo -u docker -i`
 
-1. `cd ~/config ; git pull`
+1. `cd /home/docker/compose/config ; git pull`
 
 1. Kør `docker exec mail postmap /tmp/docker-mailserver/sender_login_map`
 
