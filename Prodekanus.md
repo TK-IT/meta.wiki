@@ -17,7 +17,7 @@ Hver forenings PHP-website kører under den pågældende forenings UNIX-bruger (
   * `~rav` Mathias Rav (sudo)
   * `~neic` Mathias Dannesbo (sudo)
   * `~svif` Steffen Videbæk Fredsgaard (sudo)
-  * `~oehc` Oliver Emil Harritslev Christensen (`sudo -u tkammer`)
+  * `~oehc` Oliver Emil Harritslev Christensen (sudo)
   * `~housa` Alexandra Hou (sudo)
   * `~fuve` Thomas Skovlund Hansen (sudo)
   * `~dorte` Dorte Thrige Plauborg
