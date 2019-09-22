@@ -40,26 +40,20 @@ På et tidspunkt skal GBESTs adgang fjernes ved at fjerne admin-status (is_staff
 
 ```python
 from django.contrib.auth.models import User
-from tkweb.apps.idm.models import Title
+from tkweb.apps.idm.models import Title, Profile
+usernames = 'dam fjer fudl fuli rushannes fufo fuks fues'.split()
+passwords = 'generate using pwgen 8 8'.split()
+profiles = [
+	(Profile.objects.get(id=i), r)
+	for i, r in Title.objects.filter(period=2019, kind='BEST').order_by("root").values_list("profile_id", "root")
+]
 prev_user = User.objects.get(username='fuak')
 groups = prev_user.groups.all()
-s = '''
-FORM sofie      generate_using_pwgen
-CERM faerge     generate_using_pwgen
-NF   fuji       generate_using_pwgen
-KASS graf       generate_using_pwgen
-INKA kalus      generate_using_pwgen
-SEKR rusper     generate_using_pwgen
-PR   fusj       generate_using_pwgen
-VC   markmusen  generate_using_pwgen
-'''
 people = [l.split() for l in s.strip().splitlines()]
 users = []
-for root, username, pw in people:
-        title = Title.objects.get(root=root, period=2017)
-        profile = title.profile
+for username, (profile, root), pw in zip(usernames, profiles, passwords):
         first, last = profile.name.rsplit(None, 1)
-        email = title.profile.email
+        email = profile.email
         assert email
         user = User(first_name=first, last_name=last, username=username, email=email, is_staff=True)
         user.set_password(pw)
