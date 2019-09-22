@@ -39,29 +39,37 @@ På et tidspunkt skal GBESTs adgang fjernes ved at fjerne admin-status (is_staff
 ## Kode til oprettelse af BEST
 
 ```python
+# Warning: Untested code!
 from django.contrib.auth.models import User
 from tkweb.apps.idm.models import Title, Profile
-usernames = 'dam fjer fudl fuli rushannes fufo fuks fues'.split()
-passwords = 'generate using pwgen 8 8'.split()
+
+PERIOD = 2019
+usernames = "dam fjer fudl fuli rushannes fufo fuks fues".split()
+passwords = "generate using pwgen 8 8".split()
+qs = Title.objects.filter(period=PERIOD, kind="BEST")
+qs = qs.order_by("root").values_list("profile_id", "root")
 profiles = [
-	(Profile.objects.get(id=i), r)
-	for i, r in Title.objects.filter(period=2019, kind='BEST').order_by("root").values_list("profile_id", "root")
+    (Profile.objects.get(id=i), r)
+    for i, r in qs
 ]
-prev_user = User.objects.get(username='fuak')
-groups = prev_user.groups.all()
+old_users = {"%s %s" % (o.first_name, o.last_name): o for o in User.objects.all()}
 people = [l.split() for l in s.strip().splitlines()]
 users = []
 for username, (profile, root), pw in zip(usernames, profiles, passwords):
-        first, last = profile.name.rsplit(None, 1)
-        email = profile.email
-        assert email
-        user = User(first_name=first, last_name=last, username=username, email=email, is_staff=True)
-        user.set_password(pw)
-        users.append(user)
+    old_profile = Title.objects.get(root=root, period=PERIOD - 1).profile
+    first, last = profile.name.rsplit(None, 1)
+    email = profile.email
+    assert email
+    user = User(
+        first_name=first, last_name=last, username=username, email=email, is_staff=True
+    )
+    old_user = old_users[old_profile.name]
+    user.set_password(pw)
+    users.append((user, old_user.groups.all()))
 
-for u in users:
-        u.save()
-        u.groups = groups
+for u, g in users:
+    u.save()
+    u.groups = g
 ```
 
 ## Kode til at opdatere EFU-titler
