@@ -7,7 +7,7 @@
     * [Tilføj/fjern foreningsmedlemmers SMTP-adgang](https://github.com/TK-IT/meta/wiki/Guide:-Tilf%C3%B8j-fjern-foreningsmedlemmers-SMTP-adgang)
   * [Postfix og venner](https://github.com/TK-IT/meta/wiki/Postfix-og-venner)
   * [Noget om docker](https://github.com/TK-IT/meta/wiki/Noget-om-Docker)
-* [GF skift på hjemmeside](https://github.com/TK-IT/meta/wiki/GF-skift-p%C3%A5-hjemmeside)
+* [GF skift på hjemmeside](https://github.com/TK-IT/meta/wiki/GF-skift)
 
 ## Historisk dokumentation
 
