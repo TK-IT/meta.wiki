@@ -2,11 +2,11 @@ Når der efter TÅGEKAMMERETs generalforsamling er valgt en ny bestyrelse og et 
 
 # GF skift på hjemmeside
 
-1. Sæt ny BEST ind via https://tket.dk/idm/gf/
+1. DONE 2022: Sæt ny BEST ind via https://tket.dk/idm/gf/
 
    * NB. Dette ændrer automatisk GF-året på [hjemmesiden](https://www.taagekammeret.dk/bestfu/), i INKA-programmet, og i mailsystemet så BEST@-emailadressen nu går til den nye BEST
 
-1. Opret Django-brugerobjekter til BEST vha. nedenstående script.
+1. DONE 2022: Opret Django-brugerobjekter til BEST vha. nedenstående script.
 
    * Hver bruger skal være **aktiv** (is_active=True) og have **admin-status** (is_staff=True) og ikke være superbruger (is_superuser=False)
 
@@ -14,23 +14,23 @@ Når der efter TÅGEKAMMERETs generalforsamling er valgt en ny bestyrelse og et 
 
    * Hvis du har adgang til `manage.py shell`, kan du køre koden nedenfor efter du har genereret personlige kodeord med `pwgen` eller lignende, og så behøver du kun manuelt tilføje INKA til gruppen INKA.
 
-1. Send email til BEST med deres Django-kodeord og skriv at de skal skifte kodeord ved at gå ind på https://www.taagekammeret.dk/admin/password_change/
+1. TODO 2022: Send email til BEST med deres Django-kodeord og skriv at de skal skifte kodeord ved at gå ind på https://www.taagekammeret.dk/admin/password_change/
 
-1. Ret underforenings-grupper i BESTs IDM-profiler (eller brug nedenstående script)
+1. DONE 2022: Ret underforenings-grupper i BESTs IDM-profiler (eller brug nedenstående script)
    * CERM+VC i CERMLAUGET, FORM i FORMJUNTAEN, INKA+KASS i KET, NF i NAESTFORMATIONEN, PR+SEKR i SPIRIL
    * Tidligere (E)FUer i den nye BEST skal fjernes fra FUCK
    * Tidligere (E)FUer i den nye GBEST skal tilføjes til FUCK
 
 
-1. Læg 1 til alle EFUIT-titlers `period` for at EFUIT ikke bliver til GEFUIT osv. (medmindre der også kommer en ny EFUIT sammen med GF)
+1. DONE 2022: Læg 1 til alle EFUIT-titlers `period` for at EFUIT ikke bliver til GEFUIT osv. (medmindre der også kommer en ny EFUIT sammen med GF)
 
    * Hvis du har adgang til `manage.py shell` kan du bruge koden nedenfor.
 
-1. [Opret FUer i IDM](https://www.taagekammeret.dk/admin/idm/profile/add/) inkl. emailadresser (evt. årskort@post.au.dk) og tilføj dem til Hængerlisten og FUCK (og for FUAN også FILF)
+1. TODO 2022: [Opret FUer i IDM](https://www.taagekammeret.dk/admin/idm/profile/add/) inkl. emailadresser (evt. årskort@post.au.dk) og tilføj dem til Hængerlisten og FUCK (og for FUAN også FILF)
 
    * Hvis du har adgang til `manage.py shell` kan du bruge koden nedenfor. Så mangler du kun at tilføje dem til Hængerlisten, FUCK, og FILF.
 
-1. [Tilføj BEST/FU til krydslisten](https://www.taagekammeret.dk/regnskab/profile/search/)
+1. TODO 2022: [Tilføj BEST/FU til krydslisten](https://www.taagekammeret.dk/regnskab/profile/search/)
 
    * Hvis du har adgang til `manage.py shell` kan du bruge koden nedenfor.
 
@@ -90,6 +90,8 @@ for pk in profiles - existing:
 ```
 
 # Nye SMTP-brugere
+
+Note - dette bruges ikke længere pga. tekniske problemer, så det står kun her af historiske årsager.
 
 1. Generér nye SMTP-kodeord med kommandoen `pwgen -sy 48 8`
 1. Tilføj disse nye kodeord til `~docker/compose/config/postfix-accounts/postfix-accounts.txt` på prodekanus
