@@ -2,9 +2,7 @@ Når der efter TÅGEKAMMERETs generalforsamling er valgt en ny bestyrelse og et 
 
 # GF skift på hjemmeside
 
-1. Find BEST-medlemmer i [IDM admin](https://www.taagekammeret.dk/admin/idm/profile/) og tilføj BEST-titler til dem
-
-1. Skift gfyear i [constance config](https://www.taagekammeret.dk/admin/constance/config/) (i Django admin)
+1. Sæt ny BEST ind via https://tket.dk/idm/gf/
 
    * NB. Dette ændrer automatisk GF-året på [hjemmesiden](https://www.taagekammeret.dk/bestfu/), i INKA-programmet, og i mailsystemet så BEST@-emailadressen nu går til den nye BEST
 
