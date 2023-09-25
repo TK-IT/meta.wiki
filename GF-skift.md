@@ -22,17 +22,11 @@ Når der efter TÅGEKAMMERETs generalforsamling er valgt en ny bestyrelse og et 
    * Tidligere (E)FUer i den nye GBEST skal tilføjes til FUCK
 
 
-1. Læg 1 til alle EFUIT-titlers `period` for at EFUIT ikke bliver til GEFUIT osv. (medmindre der også kommer en ny EFUIT sammen med GF)
-
-   * Hvis du har adgang til `manage.py shell` kan du bruge koden nedenfor.
+1. DONE 2023: Læg 1 til alle EFUIT-titlers `period` for at EFUIT ikke bliver til GEFUIT osv. (medmindre der også kommer en ny EFUIT sammen med GF)
 
 1. TODO 2023: [Opret FUer i IDM](https://www.taagekammeret.dk/admin/idm/profile/add/) inkl. emailadresser (evt. årskort@post.au.dk) og tilføj dem til Hængerlisten og FUCK (og for FUAN også FILF)
 
-   * Hvis du har adgang til `manage.py shell` kan du bruge koden nedenfor. Så mangler du kun at tilføje dem til Hængerlisten, FUCK, og FILF.
-
 1. TODO 2023: [Tilføj BEST/FU til krydslisten](https://www.taagekammeret.dk/regnskab/profile/search/)
-
-   * Hvis du har adgang til `manage.py shell` kan du bruge koden nedenfor.
 
 På et tidspunkt skal GBESTs adgang fjernes ved at fjerne admin-status (is_staff=False) fra deres Django-brugerobjekter. Dette skal først gøres efter et par uger da f.eks. GSEKR muligvis stadig skal lægge billeder op fra de sidste arrangementer inden GF, og måske skal BEST have hjælp af GBEST til at opdatere ting på hjemmesiden.
 
@@ -71,22 +65,6 @@ for u, g in users:
     u.save()
     u.groups = g
 
-```
-
-## Kode til oprettelse af BEST/FU på krydslisten
-
-```python
-# Untested code ahead! /Rav
-from django.contrib.auth.models import User
-me = User.objects.get(username='your_username_here')
-from constance import config
-year = config.GFYEAR
-from tkweb.apps.idm.models import Profile, Title
-profiles = set(Profile.objects.filter(title__period=year, title__kind__in=(Title.BEST, Title.FU)).values_list('pk', flat=True))
-existing = set(SheetStatus.objects.filter(profile_id__in=profiles, end_time=None).values_list('profile_id', flat=True))
-now = timezone.now()
-for pk in profiles - existing:
-    SheetStatus.objects.create(profile_id=pk, start_time=now, created_by=me, created_time=now)
 ```
 
 # Nye SMTP-brugere
