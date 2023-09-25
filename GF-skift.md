@@ -24,7 +24,7 @@ Når der efter TÅGEKAMMERETs generalforsamling er valgt en ny bestyrelse og et 
 
 1. DONE 2023: Læg 1 til alle EFUIT-titlers `period` for at EFUIT ikke bliver til GEFUIT osv. (medmindre der også kommer en ny EFUIT sammen med GF)
 
-1. TODO 2023: [Opret FUer i IDM](https://www.taagekammeret.dk/admin/idm/profile/add/) inkl. emailadresser (evt. årskort@post.au.dk) og tilføj dem til Hængerlisten og FUCK (og for FUAN også FILF)
+1. DONE 2023: [Opret FUer i IDM](https://www.taagekammeret.dk/admin/idm/profile/add/) inkl. emailadresser (evt. årskort@post.au.dk) og tilføj dem til Hængerlisten og FUCK (og for FUAN også FILF)
 
 1. TODO 2023: [Tilføj BEST/FU til krydslisten](https://www.taagekammeret.dk/regnskab/profile/search/)
 
