@@ -7,8 +7,7 @@ https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html
 
 Kør PuTTYgen
 1. Tryk Generate
-2. Send public key til Prodekanus-admin, dvs. indholdet af tekstfeltet
-   "for pasting into OpenSSH authorized_keys"
+2. Kopier indholdet af tekstfeltet "for pasting into OpenSSH authorized_keys" og send til prodekanus-admin (dette er "public key")
 3. Gem private key et sikkert sted (denne er påkrævet for at tilgå prodekanus)
 
 Prodekanus-admin skal oprette en bruger
