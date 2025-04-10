@@ -32,8 +32,9 @@ I FileZilla:
 * Logon type: Interactive
 * User: Dit brugernavn til prodekanus som du har fået af prodekanus-admin
 
-Edit -> Settings -> Connection - SFTP -> Add keyfile...
-- vælg private key gemt via PuTTYgen
+Derefter burde du kunne logge ind. Hvis det ikke virker, så kan det være nødvendigt at gå ind under
+"Edit -> Settings -> Connection - SFTP -> Add keyfile..."
+og vælge private key gemt via PuTTYgen
 
 # Mac
 
