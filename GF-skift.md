@@ -1,12 +1,13 @@
-Når der efter TÅGEKAMMERETs generalforsamling er valgt en ny bestyrelse og et nyt festudvalg, skal hjemmesiden og den udgående SMTP-server opdateres.
+
+Når der efter TÅGEKAMMERETs generalforsamling er valgt en ny bestyrelse og et nyt festudvalg, skal hjemmesiden opdateres.
 
 # GF skift på hjemmeside
 
-1. DONE 2023: Sæt ny BEST ind via https://tket.dk/idm/gf/
+1. TODO 2025: Sæt ny BEST ind via https://tket.dk/idm/gf/
 
-   * NB. Dette ændrer automatisk GF-året på [hjemmesiden](https://www.taagekammeret.dk/bestfu/), i INKA-programmet, og i mailsystemet så BEST@-emailadressen nu går til den nye BEST
+   * NB. Dette ændrer automatisk GF-året på [hjemmesiden](https://tket.dk/bestfu/), i INKA-programmet, og i mailsystemet så BEST@-emailadressen nu går til den nye BEST
 
-1. DONE 2023: Opret Django-brugerobjekter til BEST vha. nedenstående script.
+2. TODO 2025: Opret Django-brugerobjekter til BEST vha. nedenstående script.
 
    * Hver bruger skal være **aktiv** (is_active=True) og have **admin-status** (is_staff=True) og ikke være superbruger (is_superuser=False)
 
@@ -14,19 +15,19 @@ Når der efter TÅGEKAMMERETs generalforsamling er valgt en ny bestyrelse og et 
 
    * Hvis du har adgang til `manage.py shell`, kan du køre koden nedenfor efter du har genereret personlige kodeord med `pwgen` eller lignende, og så behøver du kun manuelt tilføje INKA til gruppen INKA.
 
-1. DONE 2023: Send email til BEST med deres Django-kodeord og skriv at de skal skifte kodeord ved at gå ind på https://www.taagekammeret.dk/admin/password_change/
+3. TODO 2025: Send email til BEST med deres Django-kodeord og skriv at de skal skifte kodeord ved at gå ind på https://tket.dk/admin/password_change/
 
-1. DONE 2023: Ret underforenings-grupper i BESTs IDM-profiler (eller brug nedenstående script)
+4. TODO 2025: Ret underforenings-grupper i BESTs IDM-profiler (eller brug nedenstående script)
    * CERM+VC i CERMLAUGET, FORM i FORMJUNTAEN, INKA+KASS i KET, NF i NAESTFORMATIONEN, PR+SEKR i SPIRIL
    * Tidligere (E)FUer i den nye BEST skal fjernes fra FUCK
    * Tidligere (E)FUer i den nye GBEST skal tilføjes til FUCK
 
 
-1. DONE 2023: Læg 1 til alle EFUIT-titlers `period` for at EFUIT ikke bliver til GEFUIT osv. (medmindre der også kommer en ny EFUIT sammen med GF)
+5. (Ikke længere relevant: ~~Læg 1 til alle EFUIT-titlers `period` for at EFUIT ikke bliver til GEFUIT osv.~~)
 
-1. DONE 2023: [Opret FUer i IDM](https://www.taagekammeret.dk/admin/idm/profile/add/) inkl. emailadresser (evt. årskort@post.au.dk) og tilføj dem til Hængerlisten og FUCK (og for FUAN også FILF)
+6. TODO 2025: [Opret FUer i IDM](https://tket.dk/admin/idm/profile/add/) inkl. emailadresser (evt. årskort@post.au.dk) og tilføj dem til Hængerlisten og FUCK (og for FUAN også FILF)
 
-1. TODO 2023: [Tilføj BEST/FU til krydslisten](https://www.taagekammeret.dk/regnskab/profile/search/)
+7. TODO 2025: [Tilføj BEST/FU til krydslisten](https://tket.dk/regnskab/profile/search/)
 
 På et tidspunkt skal GBESTs adgang fjernes ved at fjerne admin-status (is_staff=False) fra deres Django-brugerobjekter. Dette skal først gøres efter et par uger da f.eks. GSEKR muligvis stadig skal lægge billeder op fra de sidste arrangementer inden GF, og måske skal BEST have hjælp af GBEST til at opdatere ting på hjemmesiden.
 
@@ -38,7 +39,7 @@ På et tidspunkt skal GBESTs adgang fjernes ved at fjerne admin-status (is_staff
 from django.contrib.auth.models import User
 from tkweb.apps.idm.models import Title, Profile
 
-PERIOD = 2019
+PERIOD = 2025
 usernames = "dam fjer fudl fuli rushannes fufo fuks fues".split()
 passwords = "generate using pwgen 8 8".split()
 qs = Title.objects.filter(period=PERIOD, kind="BEST")
@@ -66,14 +67,3 @@ for u, g in users:
     u.groups = g
 
 ```
-
-# Nye SMTP-brugere
-
-Note - dette bruges ikke længere pga. tekniske problemer, så det står kun her af historiske årsager.
-
-1. Generér nye SMTP-kodeord med kommandoen `pwgen -sy 48 8`
-1. Tilføj disse nye kodeord til `~docker/compose/config/postfix-accounts/postfix-accounts.txt` på prodekanus
-1. Kør `~docker/compose/config/postfix-accounts.sh` for at opdatere `~docker/compose/config/postfix-accounts`
-1. Opdatér `~docker/compose/config/sender_login_map`
-1. Kør `docker-compose -f ~docker/compose/docker-compose.yml exec mail postmap /tmp/docker-mailserver/sender_login_map`
-1. Genstart containeren med `sudo systemctl restart docker-compose`
