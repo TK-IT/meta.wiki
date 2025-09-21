@@ -67,3 +67,35 @@ for u, g in users:
     u.groups = g
 
 ```
+
+## Email til BEST
+
+Emne:
+
+```
+Adgang til TK-hjemmesiden
+```
+
+```
+Hej BEST
+
+Tillykke med valget!
+
+Inde på https://tket.dk/admin kan I logge ind og gøre seje ting:
+
+* Tilføje folk til mailinglister
+* Slå folks titler op
+* Lægge billeder op i galleriet
+* Sende mails til hængerlisten
+* Printe på A2
+* ... og måske andre ting jeg har glemt
+
+Jeres brugernavne og kodeord er:
+
+...
+
+I bør gå ind og ændre dem på https://tket.dk/admin/password_change/
+
+GBEST har fortsat adgang til hjemmesiden.
+Skriv når vi skal fjerne deres adgang.
+```
