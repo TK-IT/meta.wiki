@@ -1,5 +1,3 @@
-
-
 Når der efter TÅGEKAMMERETs generalforsamling er valgt en ny bestyrelse og et nyt festudvalg, skal hjemmesiden opdateres.
 
 # GF skift på hjemmeside
@@ -65,7 +63,7 @@ for username, (profile, root), pw in zip(usernames, profiles, passwords):
 
 for u, g in users:
     u.save()
-    u.groups = g
+    u.groups.set(g)
 
 ```
 
